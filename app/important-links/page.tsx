@@ -6,7 +6,7 @@ import ScrollReveal from "@/components/ScrollReveal";
 export const metadata: Metadata = {
   title: "Important Links & Official Resources",
   description:
-    "Official government, tourism, and travel safety resources for travelers in Uttarakhand and India. Verified portals for NDMA, Uttarakhand Tourism, IRCTC, and Char Dham registration.",
+    "Official travel & safety resources for Uttarakhand. Access verified portals for Char Dham registration, Uttarakhand Tourism, NDMA, and IRCTC.",
   keywords: [
     "Uttarakhand tourism official link",
     "Char Dham registration portal",

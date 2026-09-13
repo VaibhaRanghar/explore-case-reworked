@@ -4,7 +4,7 @@ import ToursClient from "@/components/ToursClient";
 export const metadata: Metadata = {
   title: "Uttarakhand Tour Packages & Adventure Treks",
   description:
-    "Explore top Uttarakhand tour packages — Valley of Flowers trek, Chopta Tungnath, Rishikesh rafting, Jim Corbett jungle safari, Auli skiing, & hill station tour packages.",
+    "Explore top Uttarakhand tour packages including Valley of Flowers, Chopta trek, Rishikesh rafting, Jim Corbett safari & Auli skiing. Plan your trip now!",
   keywords: [
     "Uttarakhand tour packages",
     "Valley of Flowers trek package",

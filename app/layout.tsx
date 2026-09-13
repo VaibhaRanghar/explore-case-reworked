@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     template: "%s | The Musafir Trails",
   },
   description:
-    "Expertly crafted Char Dham Yatra packages, adventure tours, and spiritual journeys across the divine landscapes of Uttarakhand. Dehradun's trusted travel specialists.",
+    "Book Char Dham Yatra packages, adventure tours & taxi rentals in Uttarakhand with Musafir Trails. Dehradun's trusted travel specialists. Call today!",
   keywords: [
     "Char Dham Yatra package 2026",
     "Uttarakhand tour packages",

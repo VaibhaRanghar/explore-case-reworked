@@ -4,7 +4,7 @@ import CharDhamClient from "@/components/CharDhamClient";
 export const metadata: Metadata = {
   title: "Char Dham Yatra Tour Packages 2026",
   description:
-    "Book complete Char Dham Yatra tour packages 2026 for Yamunotri, Gangotri, Kedarnath, & Badrinath from Haridwar / Dehradun. Helicopter Yatra, luxury hotel stays, & expert guides.",
+    "Book Char Dham Yatra tour packages 2026 for Kedarnath, Badrinath, Gangotri & Yamunotri. Includes helicopter booking, premium hotels & cabs. Reserve today!",
   keywords: [
     "Char Dham Yatra tour packages 2026",
     "Kedarnath tour package",

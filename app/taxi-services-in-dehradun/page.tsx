@@ -7,7 +7,7 @@ import taxiData from "@/data/taxiData.json";
 export const metadata: Metadata = {
   title: "Taxi Service in Dehradun | Cab Booking & Rental Deals",
   description:
-    "Reliable taxi service in Dehradun for local & outstation trips, Char Dham Yatra, Jolly Grant Airport transfer, Mussoorie, Rishikesh, and Haridwar. Sedan, Innova Crysta, & Tempo Traveller rentals.",
+    "Best taxi service in Dehradun for local & outstation trips, airport pickup & Char Dham Yatra. Affordable Sedan, Innova Crysta & Tempo rentals. Book now!",
   keywords: [
     "Taxi service in Dehradun",
     "Dehradun cab booking",

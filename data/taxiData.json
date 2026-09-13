@@ -2,13 +2,13 @@
   "banner": {
     "image": "/taxi_hero_image.avif",
     "tagline": "Fleet & Transport",
-    "heading": "Car Rental &<br><em>Taxi Services</em>",
-    "subtitle": "Reliable transport across all Uttarakhand routes"
+    "heading": "Taxi Service &<br><em>Car Rental in Dehradun</em>",
+    "subtitle": "Reliable outstation cabs, airport transfers & Char Dham car rentals across Uttarakhand"
   },
   "fleet": {
     "tagline": "Our Fleet",
-    "heading": "Well-maintained vehicles<br><em>for every journey</em>",
-    "description": "AC-equipped, regularly serviced vehicles driven by experienced local drivers who know Uttarakhand's mountain roads intimately.",
+    "heading": "Reliable Taxi Service &<br><em>Car Rental in Dehradun</em>",
+    "description": "Looking for the best taxi service and car rental in Dehradun? The Musafir Trails offers clean, AC-equipped cabs with experienced mountain drivers for airport transfers, local sightseeing, Char Dham Yatra, and outstation trips.",
     "vehicles": [
       {
         "name": "Maruti Ertiga",

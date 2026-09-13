@@ -27,6 +27,7 @@ export default function EmailObfuscator({
       href={`mailto:${displayEmail}`}
       className={className}
       rel="noopener noreferrer"
+      style={{ color: "inherit", textDecoration: "inherit" }}
     >
       {displayEmail}
     </a>

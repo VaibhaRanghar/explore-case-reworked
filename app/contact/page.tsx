@@ -4,7 +4,7 @@ import ContactClient from "@/components/ContactClient";
 export const metadata: Metadata = {
   title: "Contact Us | Book Tours & Taxi Services",
   description:
-    "Get in touch with The Musafir Trails team in Dehradun. Call +91 7536061516 or email info@themusafirtrails.com to book Char Dham packages, taxis, or custom tours.",
+    "Contact The Musafir Trails in Dehradun. Call +91 7536061516 or enquire online to book Char Dham packages, taxi services & custom Himalayan tours.",
   keywords: [
     "Contact Musafir Trails",
     "Dehradun travel agency contact number",

@@ -373,6 +373,8 @@ section{padding:7rem 4rem}
 .cii:hover .cii-icon{background:rgba(201,168,76,.2);transform:scale(1.08)}
 .cii-lbl{font-size:.64rem;letter-spacing:.17em;text-transform:uppercase;color:rgba(255,255,255,.28);margin-bottom:.3rem}
 .cii-val{font-size:.91rem;color:rgba(255,255,255,.78);font-weight:300}
+.cii-val a{color:rgba(255,255,255,.88);text-decoration:none;transition:color .25s ease}
+.cii-val a:hover{color:var(--gold-l)}
 .c-social{margin-top:2.5rem;display:flex;gap:.8rem}
 .csoc{width:42px;height:42px;border:1px solid rgba(201,168,76,.18);display:flex;align-items:center;justify-content:center;font-size:.75rem;color:rgba(255,255,255,.45);text-decoration:none;border-radius:1px;transition:all .35s;font-weight:500;position:relative;overflow:hidden}
 .csoc::before{content:'';position:absolute;inset:0;background:var(--gold);transform:scaleY(0);transform-origin:bottom;transition:transform .35s ease;z-index:0}
@@ -436,6 +438,8 @@ footer{background:var(--char);color:rgba(255,255,255,.48)}
 .fcol a:hover{color:var(--gold-l);padding-left:.3rem}
 .fcol a:hover::before{width:10px}
 .fcp{font-size:.83rem;margin-bottom:.5rem;font-weight:300}
+.fcp a{color:rgba(255,255,255,.7);text-decoration:none;transition:color .25s ease}
+.fcp a:hover{color:var(--gold-l)}
 .footer-bot{padding:1.8rem 4rem;display:flex;justify-content:space-between;align-items:center;font-size:.76rem;flex-wrap:wrap;gap:.5rem}
 
 /* ── WHATSAPP FAB ── */

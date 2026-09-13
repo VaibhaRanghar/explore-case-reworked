@@ -4,7 +4,7 @@ import AboutClient from "@/components/AboutClient";
 export const metadata: Metadata = {
   title: "About Us | Uttarakhand Travel Specialists",
   description:
-    "Learn about The Musafir Trails — Dehradun's premier travel agency with years of experience crafting authentic Char Dham Yatras, Himalayan treks, and luxury cab services.",
+    "Discover The Musafir Trails — Dehradun's premier travel agency specializing in authentic Char Dham Yatras, Himalayan treks & local taxi services.",
   keywords: [
     "About Musafir Trails",
     "Best travel agency Dehradun",
