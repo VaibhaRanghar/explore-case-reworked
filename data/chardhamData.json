@@ -1,140 +1,266 @@
 {
   "banner": {
-    "image": "https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?auto=format&fit=crop&w=1200&q=75",
-    "tagline": "Sacred Journey",
-    "heading": "Char Dham <em>Yatra</em>",
-    "subtitle": "Yamunotri · Gangotri · Kedarnath · Badrinath"
+    "image": "/images/chardham/chardham-banner.jpg",
+    "tagline": "Sacred Journey Through the Himalayas",
+    "heading": "Char Dham Yatra <em>2027</em>",
+    "subtitle": "Experience the Divine · Discover the Himalayas · Travel with Faith"
   },
   "intro": {
     "tagline": "The Holy Circuit",
-    "heading": "India's most sacred<br><em>pilgrimage circuit</em>",
+    "heading": "A Sacred Journey<br><em>Through the Himalayas</em>",
     "paragraphs": [
-      "The Char Dham Yatra — four sacred shrines in the Garhwal Himalayas — is one of Hinduism's most auspicious pilgrimages, undertaken by lakhs of devotees each year.",
-      "At The Musafir Trails, we've guided hundreds of families and pilgrims through this divine journey. Every package is planned meticulously so you can focus entirely on prayer and the breathtaking Himalayan landscape."
+      "There are some journeys that are not just about reaching a destination. They are about finding peace, letting go of the worries of everyday life, and getting closer to something greater than ourselves. In the heart of Uttarakhand, surrounded by the mighty Himalayas, lie four sacred pilgrimage sites – Yamunotri, Gangotri, Kedarnath and Badrinath.",
+      "It begins at Yamunotri, where devotees seek purity of the body. At Gangotri, Maa Ganga represents the cleansing of the mind. At Kedarnath, devotees surrender before Lord Shiva for forgiveness and strength. Finally, at Badrinath, devotees pray to Lord Vishnu for inner peace, divine blessings and moksha.",
+      "The traditional Char Dham Yatra follows a clockwise route in the Garhwal region of Uttarakhand. At Musafir Trails, we welcome you to experience the beauty, devotion and spiritual significance of the Char Dham Yatra 2027 with a comfortable and thoughtfully planned travel experience."
     ]
   },
   "dhams": [
     {
-      "name": "Yamunotri",
-      "tag": "01 · Yamunotri",
+      "name": "Yamunotri Dham",
+      "tag": "01 · Yamunotri Dham",
+      "subtitle": "The Beginning of a Sacred Journey",
       "location": "Uttarkashi District",
-      "description": "The source of the sacred Yamuna river, Yamunotri is set at 3,293m in Uttarkashi. Pilgrims trek 6km from Janki Chatti through dense forests and hot water springs to reach the revered temple of Goddess Yamuna.",
-      "image": "https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=600&q=75",
+      "description": "Yamunotri is the first destination of the Char Dham Yatra. Dedicated to Maa Yamuna, the temple is situated in the beautiful Garhwal Himalayas in Uttarkashi district. For devotees, the journey to Yamunotri represents the beginning of spiritual purification. The temple is reached through a trek from Janki Chatti, and the natural hot springs at Surya Kund make this place truly special.",
+      "image": "/images/chardham/yamunotri.jpg",
       "facts": {
         "altitude": "3,293 m",
         "district": "Uttarkashi",
         "season": "May – Jun, Sept – Oct",
-        "trek": "6 km one way"
-      }
+        "trek": "Trek from Janki Chatti"
+      },
+      "highlights": [
+        "Darshan at Yamunotri Temple",
+        "Holy Yamuna River and its spiritual significance",
+        "Surya Kund and Divya Shila",
+        "Scenic Himalayan surroundings",
+        "Trek from Janki Chatti to Yamunotri Temple"
+      ]
     },
     {
-      "name": "Gangotri",
-      "tag": "02 · Gangotri",
+      "name": "Gangotri Dham",
+      "tag": "02 · Gangotri Dham",
+      "subtitle": "Where Faith Meets the Holy Ganga",
       "location": "Uttarkashi District",
-      "description": "The origin of the sacred Ganga at 3,048m. The 18th-century temple built by Gorkha commander Amar Singh Thapa stands surrounded by towering snow peaks and the thundering Bhagirathi river.",
-      "image": "https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?auto=format&fit=crop&w=600&q=75",
+      "description": "The second destination is Gangotri, the sacred birthplace associated with Maa Ganga’s descent to Earth. According to Hindu mythology, King Bhagirath performed intense penance to bring the holy Ganga from heaven to Earth, and Lord Shiva received the powerful river in his matted locks. Gangotri Temple stands along the banks of the Bhagirathi River, surrounded by breathtaking mountains.",
+      "image": "/images/chardham/gangotri.jpg",
       "facts": {
         "altitude": "3,048 m",
         "district": "Uttarkashi",
-        "season": "May – Jun, October",
-        "trek": "18 km to Gaumukh"
-      }
+        "season": "May – Jun, Sept – Oct",
+        "trek": "Road accessible"
+      },
+      "highlights": [
+        "Darshan at Gangotri Temple",
+        "Holy Bhagirathi River",
+        "Spiritual significance of Maa Ganga",
+        "Beautiful Himalayan landscapes",
+        "Optional visit towards Harsil Valley (subject to itinerary & road conditions)"
+      ]
     },
     {
-      "name": "Kedarnath",
-      "tag": "03 · Kedarnath",
+      "name": "Kedarnath Dham",
+      "tag": "03 · Kedarnath Dham",
+      "subtitle": "Surrender Yourself to Lord Shiva",
       "location": "Rudraprayag District",
-      "description": "One of the 12 Jyotirlingas of Lord Shiva at 3,583m in the Garhwal Himalayas. The 8th-century stone temple built by Adi Shankaracharya remains one of India's most visited pilgrimage sites.",
-      "image": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=600&q=75",
+      "description": "Situated at a high altitude in the Rudraprayag district, Kedarnath Temple is one of the twelve Jyotirlingas of Lord Shiva. According to Hindu tradition, the Pandavas came here seeking forgiveness after the Mahabharata war. Reaching Kedarnath requires a trek from Gaurikund, and for those who complete it, the experience becomes one of their most cherished memories.",
+      "image": "/images/chardham/kedarnath.jpg",
       "facts": {
         "altitude": "3,583 m",
         "district": "Rudraprayag",
         "season": "May – Jun, Sept – Oct",
-        "trek": "16 km / Helicopter"
-      }
+        "trek": "Trek from Gaurikund"
+      },
+      "highlights": [
+        "Darshan at Kedarnath Jyotirlinga",
+        "Sacred Himalayan temple surroundings",
+        "Spiritual connection with Lord Shiva",
+        "Gaurikund and the traditional trekking route",
+        "Beautiful mountain views along the journey"
+      ]
     },
     {
-      "name": "Badrinath",
-      "tag": "04 · Badrinath",
+      "name": "Badrinath Dham",
+      "tag": "04 · Badrinath Dham",
+      "subtitle": "The Final Destination of Divine Blessings",
       "location": "Chamoli District",
-      "description": "Dedicated to Lord Vishnu at 3,133m along the Alaknanda river with a dramatic backdrop of Neelkanth peak. The final dham on the circuit, the brightly painted temple is one of the 108 Divya Desams.",
-      "image": "https://images.unsplash.com/photo-1501854140801-50d01698950b?auto=format&fit=crop&w=600&q=75",
+      "description": "The final destination of the traditional Char Dham Yatra is Badrinath Dham, dedicated to Lord Vishnu in his form as Badri Narayan. Located along the banks of the Alaknanda River, it is also one of the four sites of the larger All-India Char Dham pilgrimage. Reaching Badrinath brings a deep sense of peace, devotion and completion to the pilgrimage.",
+      "image": "/images/chardham/badrinath.jpg",
       "facts": {
         "altitude": "3,133 m",
         "district": "Chamoli",
         "season": "May – Jun, Sept – Nov",
         "trek": "Road accessible"
-      }
+      },
+      "highlights": [
+        "Darshan at Shri Badrinath Temple",
+        "Tapt Kund, the sacred hot water spring",
+        "Mana Village (subject to available time & road conditions)",
+        "Bhim Pul and nearby attractions",
+        "Scenic views of the Neelkanth mountain"
+      ]
     }
   ],
-  "packages": {
-    "tagline": "Yatra Packages",
-    "heading": "Choose your<br><em>perfect package</em>",
-    "items": [
+  "routeMap": {
+    "tagline": "Route Map & Travel Route",
+    "heading": "Char Dham Yatra 2027<br><em>Clockwise Circuit</em>",
+    "description": "A commonly followed road itinerary from Dehradun or Haridwar follows the traditional clockwise route:",
+    "stops": [
+      "Dehradun / Haridwar",
+      "Barkot",
+      "Yamunotri",
+      "Uttarkashi",
+      "Gangotri",
+      "Guptkashi / Sonprayag",
+      "Kedarnath",
+      "Joshimath / Pipalkoti",
+      "Badrinath",
+      "Rishikesh / Haridwar"
+    ],
+    "image": "/images/chardham/chardham-route.jpg",
+    "note": "The actual overnight stops and route may change depending on the number of days, road conditions, weather and accommodation availability. Travellers should allow enough time for road journeys, rest, acclimatisation and the Kedarnath trek."
+  },
+  "itinerary": {
+    "tagline": "Suggested Schedule",
+    "heading": "10 Days / 9 Nights<br><em>Suggested Itinerary</em>",
+    "description": "If you are planning to visit all four dhams, a 10-day itinerary can be considered as a starting point. The final route should be adjusted according to travel conditions and the physical comfort of the pilgrims.",
+    "image": "/images/chardham/chardham-itinerary.jpg",
+    "days": [
+      { "day": "Day 1", "plan": "Dehradun / Haridwar to Barkot" },
+      { "day": "Day 2", "plan": "Barkot to Janki Chatti – Yamunotri Darshan and return" },
+      { "day": "Day 3", "plan": "Barkot to Uttarkashi" },
+      { "day": "Day 4", "plan": "Uttarkashi to Gangotri Darshan and return" },
+      { "day": "Day 5", "plan": "Uttarkashi to Guptkashi" },
+      { "day": "Day 6", "plan": "Guptkashi to Sonprayag – Kedarnath trek and overnight stay" },
+      { "day": "Day 7", "plan": "Kedarnath Darshan and return towards Sonprayag / Guptkashi" },
+      { "day": "Day 8", "plan": "Guptkashi to Joshimath / Pipalkoti" },
+      { "day": "Day 9", "plan": "Joshimath / Pipalkoti to Badrinath Darshan" },
+      { "day": "Day 10", "plan": "Return towards Rishikesh / Haridwar" }
+    ],
+    "importantNote": "Important: This is a suggested itinerary, not a guaranteed fixed schedule. A longer itinerary is recommended for pilgrims who prefer a more relaxed journey or need additional rest days. Kedarnath’s trek and return journey should be planned according to individual fitness and prevailing conditions."
+  },
+  "taxiServices": {
+    "tagline": "Taxi & Fleet Options",
+    "heading": "Travel Comfortably<br><em>with Musafir Trails</em>",
+    "description": "We provide Char Dham Yatra taxi services from Dehradun, Haridwar and Rishikesh, with vehicle options for different group sizes and travel requirements.",
+    "vehicles": [
       {
-        "name": "Do Dham Package",
-        "tag": "Budget Friendly",
-        "description": "Kedarnath & Badrinath — the two most revered shrines. Includes AC cab, accommodation, and guide.",
-        "image": "https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=600&q=75",
-        "duration": "7D / 6N",
-        "price": "from ₹12,999",
-        "featured": false
+        "name": "Dzire",
+        "tag": "Compact Sedan · 4 Pax",
+        "image": "/swift.avif",
+        "description": "Suitable for smaller groups and couples seeking a comfortable private pilgrimage."
       },
       {
-        "name": "Full Char Dham Yatra",
-        "tag": "Complete Circuit",
-        "description": "All four dhams — Yamunotri, Gangotri, Kedarnath & Badrinath. Premium stays and dedicated guide.",
-        "image": "https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?auto=format&fit=crop&w=600&q=75",
-        "duration": "11D / 10N",
-        "price": "from ₹24,999",
-        "featured": true,
-        "featuredLabel": "Most Popular"
+        "name": "Ertiga",
+        "tag": "Family MPV · 6 Pax",
+        "image": "/Innova Crysta.avif",
+        "description": "A comfortable option for families travelling together across the Garhwal Himalayas."
       },
       {
-        "name": "Kedarnath Helicopter Yatra",
-        "tag": "Premium",
-        "description": "Fly directly to Kedarnath. Scenic Himalayan views, VIP pooja arrangements, and luxury accommodation.",
-        "image": "https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=600&q=75",
-        "duration": "3D / 2N",
-        "price": "from ₹15,999",
-        "featured": false
+        "name": "Innova / Innova Crysta",
+        "tag": "Premium SUV · 7 Pax",
+        "image": "/Innova Crysta.avif",
+        "description": "Suitable for travellers looking for additional space, legroom and mountain comfort."
+      },
+      {
+        "name": "12-Seater Tempo Traveller",
+        "tag": "Medium Groups · 12 Pax",
+        "image": "/tempo.avif",
+        "description": "Ideal for medium-sized groups and extended family pilgrimages."
+      },
+      {
+        "name": "14 & 17-Seater Tempo Traveller",
+        "tag": "Large Groups · 14–17 Pax",
+        "image": "/force urbania.avif",
+        "description": "Suitable for larger families and group pilgrimages with ample luggage space."
       }
     ]
   },
-  "inclusions": {
-    "tagline": "What's Included",
-    "heading": "Everything covered<br><em>for your journey</em>",
+  "bestTime": {
+    "tagline": "Seasonal Guide",
+    "heading": "Best Time to Visit<br><em>Char Dham in 2027</em>",
+    "image": "/images/chardham/chardham-best-time.jpg",
+    "seasons": [
+      {
+        "period": "May – June",
+        "label": "Peak Summer",
+        "note": "Pleasant daytime weather and clear temple access."
+      },
+      {
+        "period": "July – August",
+        "label": "Monsoon Caution",
+        "note": "Heavy rainfall; check road & landslide updates."
+      },
+      {
+        "period": "Sept – Early Oct",
+        "label": "Autumn Clarity",
+        "note": "Crisp Himalayan views and fewer crowds."
+      }
+    ],
+    "paragraphs": [
+      "The Char Dham temples generally open during the summer season, around April or May, and close around October or November. The exact opening and closing dates are announced separately for each temple.",
+      "May and June are popular months for the pilgrimage. September and early October can also be considered, depending on weather and road conditions.",
+      "The monsoon period requires additional care because heavy rainfall, landslides and road disruptions can affect travel in the Himalayan region. For Char Dham Yatra 2027, travellers should check the official temple opening announcements, weather updates and road conditions before finalising their travel dates."
+    ]
+  },
+  "thingsToKnow": {
+    "tagline": "Travel Preparation",
+    "heading": "Important Things to Know<br><em>Before Planning</em>",
     "items": [
       {
-        "icon": "🚗",
-        "title": "AC Transportation",
-        "text": "Well-maintained AC vehicles with experienced Himalayan drivers for the entire Char Dham route."
+        "key": "registration",
+        "title": "Registration",
+        "text": "Complete the applicable Char Dham Yatra registration process before travelling."
       },
       {
-        "icon": "🏨",
-        "title": "Hotel Accommodation",
-        "text": "Carefully selected hotels and dharamshalas near each shrine, from standard to premium."
+        "key": "medical",
+        "title": "Medical Fitness",
+        "text": "Consult your doctor before the journey, especially if you have concerns about travelling at high altitudes."
       },
       {
-        "icon": "🙏",
-        "title": "Spiritual Guide",
-        "text": "Knowledgeable guides who explain the history, mythology, and rituals at each dham."
+        "key": "clothing",
+        "title": "Clothing",
+        "text": "Carry warm clothes, comfortable walking shoes, rain protection and essential personal medicines."
       },
       {
-        "icon": "🍽️",
-        "title": "Vegetarian Meals",
-        "text": "Pure sattvic vegetarian meals included in select packages, prepared hygienically en route."
+        "key": "trek",
+        "title": "Kedarnath Trek",
+        "text": "Prepare for the trek from Gaurikund and allow sufficient time for rest and acclimatisation."
       },
       {
-        "icon": "🚁",
-        "title": "Helicopter Booking",
-        "text": "Complete helicopter booking and permit management for Kedarnath Helicopter Yatra."
+        "key": "documents",
+        "title": "Travel Documents",
+        "text": "Keep your identity documents and registration confirmation accessible throughout the journey."
       },
       {
-        "icon": "📋",
-        "title": "All Permits & Passes",
-        "text": "Registration, biometric verification, and all required passes managed by our team."
+        "key": "weather",
+        "title": "Weather",
+        "text": "Mountain weather can change quickly, so keep some flexibility in your itinerary."
+      },
+      {
+        "key": "vehicle",
+        "title": "Vehicle Selection",
+        "text": "Choose a vehicle according to your group size, luggage and comfort requirements."
       }
     ]
+  },
+  "whyChoose": {
+    "tagline": "Our Commitment",
+    "heading": "Why Choose<br><em>Musafir Trails?</em>",
+    "description": "At Musafir Trails, we believe that a pilgrimage should be planned with care, not just convenience. You focus on your prayers and darshan while we help take care of your road travel.",
+    "points": [
+      "Private Char Dham Yatra taxi arrangements",
+      "Multiple vehicle options for different group sizes",
+      "Pickup and drop facilities from Dehradun, Haridwar and Rishikesh",
+      "Local route knowledge and travel coordination",
+      "Assistance with itinerary planning",
+      "Transparent vehicle quotations",
+      "Support during your Uttarakhand journey"
+    ]
+  },
+  "cta": {
+    "tagline": "Plan Your 2027 Yatra",
+    "heading": "Book Your Char Dham Yatra 2027<br><em>with Musafir Trails</em>",
+    "description": "Every year, thousands of devotees travel to Uttarakhand with the dream of completing the Char Dham Yatra. Whether you need a Dzire, Ertiga, Innova Crysta or Tempo Traveller, Musafir Trails can help you plan a suitable private taxi journey based on your dates, group size and pickup location.",
+    "motto": "Musafir Trails – Your Journey, Our Responsibility."
   }
 }

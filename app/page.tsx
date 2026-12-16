@@ -207,7 +207,7 @@ export default function Home() {
               </li>
             ))}
           </ul>
-          <Link href="/chardham-tour-packages" className="btn-g" style={{ width: "fit-content" }}>
+          <Link href="/chardham-yatra" className="btn-g" style={{ width: "fit-content" }}>
             <span>{charDhamPreview.ctaLabel || "Explore Complete Char Dham Packages"}</span>
             <span>→</span>
           </Link>

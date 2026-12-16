@@ -1,40 +1,107 @@
 {
   "companyName": "The Musafir Trails",
   "tagline": "Uttarakhand's Trusted Travel Specialists",
-  "phone": ["+91 8006461516", "+91 7536061516"],
+  "phone": [
+    "+91 8006461516",
+    "+91 7536061516"
+  ],
   "whatsappNumber": "7536061516",
   "email": "info@themusafirtrails.com",
   "address": "Dehradun, Uttarakhand, India",
   "hours": "Mon–Sun: 8:00 AM – 8:00 PM",
   "navLinks": [
-    { "label": "Home", "href": "/" },
-    { "label": "About Us", "href": "/about" },
-    { "label": "Char Dham", "href": "/chardham-tour-packages" },
-    { "label": "Tours", "href": "/tours-in-uttrakhand" },
-    { "label": "Taxi", "href": "/taxi-services-in-dehradun" },
-    { "label": "Contact", "href": "/contact" }
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "About Us",
+      "href": "/about"
+    },
+    {
+      "label": "Char Dham",
+      "href": "/chardham-yatra"
+    },
+    {
+      "label": "Tours",
+      "href": "/tours-in-uttrakhand"
+    },
+    {
+      "label": "Taxi",
+      "href": "/taxi-services-in-dehradun"
+    },
+    {
+      "label": "Destination Wedding",
+      "href": "/triyuginarayan-destination-wedding"
+    },
+    {
+      "label": "Contact",
+      "href": "/contact"
+    }
   ],
   "socialLinks": [
-    { "label": "IG", "href": "https://www.instagram.com/explore.case/" },
-    { "label": "FB", "href": "https://www.facebook.com/share/1BPn5ghTEF/" },
-    { "label": "𝕏", "href": "https://x.com/explore_case" },
-    { "label": "WA", "href": "https://api.whatsapp.com/send/?phone=7536061516" }
+    {
+      "label": "IG",
+      "href": "https://www.instagram.com/explore.case/"
+    },
+    {
+      "label": "FB",
+      "href": "https://www.facebook.com/share/1BPn5ghTEF/"
+    },
+    {
+      "label": "𝕏",
+      "href": "https://x.com/explore_case"
+    },
+    {
+      "label": "WA",
+      "href": "https://api.whatsapp.com/send/?phone=7536061516"
+    }
   ],
   "footer": {
     "description": "Dehradun's leading travel agency specializing in Char Dham Yatra, adventure tours, and curated Uttarakhand travel experiences since our founding.",
     "exploreLinks": [
-      { "label": "Home", "href": "/" },
-      { "label": "Tour Packages", "href": "/tours-in-uttrakhand" },
-      { "label": "Char Dham Yatra", "href": "/chardham-tour-packages" },
-      { "label": "Taxi Service", "href": "/taxi-services-in-dehradun" },
-      { "label": "Air Booking", "href": "/contact" }
+      {
+        "label": "Home",
+        "href": "/"
+      },
+      {
+        "label": "Tour Packages",
+        "href": "/tours-in-uttrakhand"
+      },
+      {
+        "label": "Char Dham Yatra",
+        "href": "/chardham-yatra"
+      },
+      {
+        "label": "Taxi Service",
+        "href": "/taxi-services-in-dehradun"
+      },
+      {
+        "label": "Air Booking",
+        "href": "/contact"
+      }
     ],
     "companyLinks": [
-      { "label": "About Us", "href": "/about" },
-      { "label": "Important Links", "href": "/important-links" },
-      { "label": "Contact", "href": "/contact" },
-      { "label": "Privacy Policy", "href": "#" },
-      { "label": "Terms & Conditions", "href": "#" }
+      {
+        "label": "About Us",
+        "href": "/about"
+      },
+      {
+        "label": "Important Links",
+        "href": "/important-links"
+      },
+      {
+        "label": "Contact",
+        "href": "/contact"
+      },
+      {
+        "label": "Privacy Policy",
+        "href": "#"
+      },
+      {
+        "label": "Terms & Conditions",
+        "href": "#"
+      }
     ],
     "copyright": "© 2026 The Musafir Trails. All rights reserved.",
     "location": "Dehradun · Uttarakhand · India"

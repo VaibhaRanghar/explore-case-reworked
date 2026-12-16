@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import CharDhamClient from "@/components/CharDhamClient";
 
 export const metadata: Metadata = {
-  title: "Char Dham Yatra Tour Packages 2026",
+  title: "Char Dham Yatra 2027 – A Sacred Journey Through the Himalayas",
   description:
-    "Book Char Dham Yatra tour packages 2026 for Kedarnath, Badrinath, Gangotri & Yamunotri. Includes helicopter booking, premium hotels & cabs. Reserve today!",
+    "Plan your Char Dham Yatra 2027 with Musafir Trails. Explore Yamunotri, Gangotri, Kedarnath & Badrinath, 10-day itinerary, route map, and private taxi services from Dehradun, Haridwar & Rishikesh.",
   keywords: [
     "Char Dham Yatra tour packages 2026",
     "Kedarnath tour package",
@@ -16,13 +16,13 @@ export const metadata: Metadata = {
     "Kedarnath Badrinath Do Dham package",
   ],
   alternates: {
-    canonical: "/chardham-tour-packages",
+    canonical: "/chardham-yatra",
   },
   openGraph: {
-    title: "Char Dham Yatra Tour Packages 2026 | Musafir Trails",
+    title: "Char Dham Yatra 2027 | Musafir Trails",
     description:
-      "Book complete Char Dham Yatra 2026 packages — Yamunotri, Gangotri, Kedarnath, Badrinath, & Helicopter Yatra.",
-    url: "https://www.themusafirtrails.com/chardham-tour-packages",
+      "Experience the Divine. Discover the Himalayas. Plan your Char Dham Yatra 2027 — Yamunotri, Gangotri, Kedarnath & Badrinath with Musafir Trails.",
+    url: "https://www.themusafirtrails.com/chardham-yatra",
     siteName: "The Musafir Trails",
   },
 };
