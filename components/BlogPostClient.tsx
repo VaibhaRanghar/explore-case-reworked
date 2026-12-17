@@ -1,0 +1,584 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import PageBanner from "@/components/PageBanner";
+import ScrollReveal from "@/components/ScrollReveal";
+
+export type BlogBlock =
+  | {
+      type: "text";
+      theme?: "dark" | "light";
+      kicker?: string;
+      heading: string;
+      paragraphs: string[];
+      cta?: { label: string; href: string };
+    }
+  | {
+      type: "timeline";
+      theme?: "dark" | "light";
+      kicker?: string;
+      heading: string;
+      intro?: string;
+      items: { label: string; text: string }[];
+      note?: string;
+      subSection?: { heading: string; paragraphs: string[] };
+    }
+  | {
+      type: "table";
+      theme?: "dark" | "light";
+      kicker?: string;
+      heading: string;
+      intro?: string;
+      headers: string[];
+      rows: string[][];
+      paragraphs?: string[];
+      cta?: { label: string; href: string };
+    }
+  | {
+      type: "cards";
+      theme?: "dark" | "light";
+      kicker?: string;
+      heading: string;
+      intro?: string;
+      items: { label: string; detail: string }[];
+      closing?: string;
+      ctas?: { label: string; href: string }[];
+      subSection?: { heading: string; paragraphs: string[] };
+    }
+  | {
+      type: "cta";
+      theme?: "dark" | "light";
+      heading: string;
+      text: string;
+      cta: { label: string; href: string };
+    };
+
+export interface BlogPost {
+  slug: string;
+  title: string;
+  metaTitle: string;
+  metaDescription: string;
+  keywords: string[];
+  category: string;
+  publishedAt: string;
+  readTime: string;
+  image: string;
+  imageAlt: string;
+  tldr?: string;
+  intro: string[];
+  blocks: BlogBlock[];
+  faqs?: { question: string; answer: string }[];
+}
+
+export default function BlogPostClient({ post }: { post: BlogPost }) {
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
+
+  return (
+    <main>
+      <PageBanner
+        image={post.image}
+        tagline={`${post.category} · ${post.readTime}`}
+        heading={post.title}
+        subtitle={post.publishedAt}
+      />
+
+      {/* ═══ TL;DR & INTRO ═══ */}
+      <section className="cd-pkgs">
+        <ScrollReveal>
+          <div style={{ maxWidth: 860, margin: "0 auto" }}>
+            <div style={{ marginBottom: "1.5rem" }}>
+              <Link
+                href="/blog"
+                style={{
+                  fontSize: ".78rem",
+                  fontWeight: 600,
+                  letterSpacing: ".12em",
+                  textTransform: "uppercase",
+                  color: "var(--gold-d)",
+                  textDecoration: "none",
+                }}
+              >
+                ← Back to All Guides
+              </Link>
+            </div>
+
+            <div style={{ display: "grid", gap: "1rem" }}>
+              {post.intro.map((p, i) => (
+                <p key={i} className="sp" style={{ maxWidth: "100%" }}>
+                  {p}
+                </p>
+              ))}
+            </div>
+          </div>
+        </ScrollReveal>
+      </section>
+
+      {/* ═══ DYNAMIC CONTENT BLOCKS ═══ */}
+      {post.blocks.map((block, idx) => {
+        const isDark = block.theme === "dark";
+        const sectionClass = isDark ? "cd-include" : "cd-pkgs";
+
+        return (
+          <section key={idx} className={sectionClass}>
+            <ScrollReveal>
+              <div style={{ maxWidth: 920, margin: "0 auto" }}>
+                {block.type === "text" && (
+                  <>
+                    {block.kicker && (
+                      <div className="stag">
+                        <span
+                          className="stagline"
+                          style={isDark ? { background: "var(--gold)" } : undefined}
+                        ></span>
+                        <span className="stagtxt" style={isDark ? { color: "var(--gold)" } : undefined}>
+                          {block.kicker}
+                        </span>
+                      </div>
+                    )}
+                    <h2 className={`sh ${isDark ? "wh" : ""}`}>{block.heading}</h2>
+                    <div style={{ display: "grid", gap: "1rem", marginTop: "1rem" }}>
+                      {block.paragraphs.map((p, i) => (
+                        <p key={i} className={`sp ${isDark ? "wh" : ""}`} style={{ maxWidth: "100%" }}>
+                          {p}
+                        </p>
+                      ))}
+                    </div>
+                    {block.cta && (
+                      <div style={{ marginTop: "1.6rem" }}>
+                        <Link href={block.cta.href} className="btn-g" style={{ width: "fit-content" }}>
+                          <span>{block.cta.label}</span>
+                          <span>→</span>
+                        </Link>
+                      </div>
+                    )}
+                  </>
+                )}
+
+                {block.type === "timeline" && (
+                  <>
+                    {block.kicker && (
+                      <div className="stag">
+                        <span
+                          className="stagline"
+                          style={isDark ? { background: "var(--gold)" } : undefined}
+                        ></span>
+                        <span className="stagtxt" style={isDark ? { color: "var(--gold)" } : undefined}>
+                          {block.kicker}
+                        </span>
+                      </div>
+                    )}
+                    <h2 className={`sh ${isDark ? "wh" : ""}`}>{block.heading}</h2>
+                    {block.intro && (
+                      <p className={`sp ${isDark ? "wh" : ""}`} style={{ maxWidth: "100%", margin: "1rem 0 2rem" }}>
+                        {block.intro}
+                      </p>
+                    )}
+                    <div style={{ display: "grid", gap: ".65rem" }}>
+                      {block.items.map((d, i) => (
+                        <div
+                          key={i}
+                          style={{
+                            display: "grid",
+                            gridTemplateColumns: "96px 1fr",
+                            gap: "1rem",
+                            padding: ".9rem 1.2rem",
+                            borderRadius: "8px",
+                            border: isDark ? "1px solid rgba(255,255,255,.1)" : "1px solid rgba(0,0,0,.08)",
+                            background: isDark ? "rgba(255,255,255,.04)" : "rgba(255,255,255,.82)",
+                            alignItems: "center",
+                          }}
+                        >
+                          <span
+                            style={{
+                              fontWeight: 700,
+                              fontSize: ".78rem",
+                              letterSpacing: ".1em",
+                              textTransform: "uppercase",
+                              color: isDark ? "var(--gold)" : "var(--gold-d)",
+                            }}
+                          >
+                            {d.label}
+                          </span>
+                          <span style={{ color: isDark ? "rgba(255,255,255,.92)" : "#1a241e", fontSize: ".95rem" }}>
+                            {d.text}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                    {block.note && (
+                      <p className={`sp ${isDark ? "wh" : ""}`} style={{ maxWidth: "100%", marginTop: "1.4rem", opacity: 0.85 }}>
+                        {block.note}
+                      </p>
+                    )}
+                    {block.subSection && (
+                      <div
+                        style={{
+                          marginTop: "3.2rem",
+                          paddingTop: "2.5rem",
+                          borderTop: isDark ? "1px solid rgba(255,255,255,.12)" : "1px solid rgba(0,0,0,.08)",
+                        }}
+                      >
+                        <h3 className={`sh ${isDark ? "wh" : ""}`} style={{ fontSize: "clamp(1.5rem, 3vw, 2.1rem)" }}>
+                          {block.subSection.heading}
+                        </h3>
+                        <div style={{ display: "grid", gap: ".9rem", marginTop: "1rem" }}>
+                          {block.subSection.paragraphs.map((p, i) => (
+                            <p key={i} className={`sp ${isDark ? "wh" : ""}`} style={{ maxWidth: "100%" }}>
+                              {p}
+                            </p>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                  </>
+                )}
+
+                {block.type === "table" && (
+                  <>
+                    {block.kicker && (
+                      <div className="stag">
+                        <span className="stagline"></span>
+                        <span className="stagtxt">{block.kicker}</span>
+                      </div>
+                    )}
+                    <h2 className="sh">{block.heading}</h2>
+                    {block.intro && (
+                      <p className="sp" style={{ maxWidth: "100%", margin: "1rem 0 1.8rem" }}>
+                        {block.intro}
+                      </p>
+                    )}
+                    <div
+                      style={{
+                        overflowX: "auto",
+                        borderRadius: "10px",
+                        border: "1px solid rgba(0,0,0,.1)",
+                        background: "#ffffff",
+                        boxShadow: "0 10px 30px rgba(0,0,0,.05)",
+                        marginBottom: "1.8rem",
+                      }}
+                    >
+                      <table style={{ width: "100%", borderCollapse: "collapse", textAlign: "left" }}>
+                        <thead>
+                          <tr style={{ background: "#0f1c14", color: "var(--gold)" }}>
+                            {block.headers.map((h, i) => (
+                              <th
+                                key={i}
+                                style={{
+                                  padding: "1rem 1.25rem",
+                                  fontSize: ".75rem",
+                                  letterSpacing: ".12em",
+                                  textTransform: "uppercase",
+                                }}
+                              >
+                                {h}
+                              </th>
+                            ))}
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {block.rows.map((row, rIdx) => (
+                            <tr
+                              key={rIdx}
+                              style={{
+                                borderTop: "1px solid rgba(0,0,0,.07)",
+                                background: rIdx % 2 === 1 ? "rgba(201,168,76,.05)" : "#ffffff",
+                              }}
+                            >
+                              {row.map((cell, cIdx) => (
+                                <td
+                                  key={cIdx}
+                                  style={{
+                                    padding: ".95rem 1.25rem",
+                                    fontWeight: cIdx === 0 || cIdx === row.length - 1 ? 600 : 400,
+                                    color:
+                                      cIdx === 0
+                                        ? "#0f1c14"
+                                        : cIdx === row.length - 1
+                                        ? "var(--gold-d)"
+                                        : "#3b463f",
+                                  }}
+                                >
+                                  {cell}
+                                </td>
+                              ))}
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                    {block.paragraphs && (
+                      <div style={{ display: "grid", gap: ".9rem", marginBottom: "1.8rem" }}>
+                        {block.paragraphs.map((p, i) => (
+                          <p key={i} className="sp" style={{ maxWidth: "100%" }}>
+                            {p}
+                          </p>
+                        ))}
+                      </div>
+                    )}
+                    {block.cta && (
+                      <Link href={block.cta.href} className="btn-g" style={{ width: "fit-content" }}>
+                        <span>{block.cta.label}</span>
+                        <span>→</span>
+                      </Link>
+                    )}
+                  </>
+                )}
+
+                {block.type === "cards" && (
+                  <>
+                    {block.kicker && (
+                      <div className="stag">
+                        <span
+                          className="stagline"
+                          style={isDark ? { background: "var(--gold)" } : undefined}
+                        ></span>
+                        <span className="stagtxt" style={isDark ? { color: "var(--gold)" } : undefined}>
+                          {block.kicker}
+                        </span>
+                      </div>
+                    )}
+                    <h2 className={`sh ${isDark ? "wh" : ""}`}>{block.heading}</h2>
+                    {block.intro && (
+                      <p className={`sp ${isDark ? "wh" : ""}`} style={{ maxWidth: "100%", margin: "1rem 0 1.8rem" }}>
+                        {block.intro}
+                      </p>
+                    )}
+                    <div
+                      style={{
+                        display: "grid",
+                        gridTemplateColumns:
+                          block.items.length === 4
+                            ? "repeat(auto-fit, minmax(340px, 1fr))"
+                            : "repeat(auto-fit, minmax(220px, 1fr))",
+                        gap: "1.1rem",
+                        marginBottom: "1.5rem",
+                      }}
+                    >
+                      {block.items.map((item, i) => (
+                        <div
+                          key={i}
+                          style={{
+                            padding: "1.25rem",
+                            borderRadius: "8px",
+                            border: isDark ? "1px solid rgba(255,255,255,.12)" : "1px solid rgba(0,0,0,.08)",
+                            background: isDark ? "rgba(255,255,255,.04)" : "rgba(255,255,255,.82)",
+                          }}
+                        >
+                          <div
+                            style={{
+                              fontSize: ".72rem",
+                              fontWeight: 700,
+                              letterSpacing: ".12em",
+                              textTransform: "uppercase",
+                              color: isDark ? "var(--gold)" : "var(--gold-d)",
+                              marginBottom: ".4rem",
+                            }}
+                          >
+                            {item.label}
+                          </div>
+                          <p
+                            style={{
+                              margin: 0,
+                              fontSize: ".92rem",
+                              color: isDark ? "rgba(255,255,255,.88)" : "#3b463f",
+                              lineHeight: 1.55,
+                            }}
+                          >
+                            {item.detail}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                    {block.closing && (
+                      <p className={`sp ${isDark ? "wh" : ""}`} style={{ maxWidth: "100%" }}>
+                        {block.closing}
+                      </p>
+                    )}
+                    {block.ctas && block.ctas.length > 0 && (
+                      <div style={{ display: "flex", flexWrap: "wrap", gap: "1rem", marginTop: "1.5rem" }}>
+                        {block.ctas.map((c, i) => (
+                          <Link key={i} href={c.href} className="btn-g">
+                            <span>{c.label}</span>
+                            <span>→</span>
+                          </Link>
+                        ))}
+                      </div>
+                    )}
+                    {block.subSection && (
+                      <div
+                        style={{
+                          marginTop: "3.2rem",
+                          paddingTop: "2.5rem",
+                          borderTop: isDark ? "1px solid rgba(255,255,255,.12)" : "1px solid rgba(0,0,0,.08)",
+                        }}
+                      >
+                        <h3 className={`sh ${isDark ? "wh" : ""}`} style={{ fontSize: "clamp(1.5rem, 3vw, 2.1rem)" }}>
+                          {block.subSection.heading}
+                        </h3>
+                        <div style={{ display: "grid", gap: ".9rem", marginTop: "1rem" }}>
+                          {block.subSection.paragraphs.map((p, i) => (
+                            <p key={i} className={`sp ${isDark ? "wh" : ""}`} style={{ maxWidth: "100%" }}>
+                              {p}
+                            </p>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                  </>
+                )}
+
+                {block.type === "cta" && (
+                  <div
+                    style={{
+                      padding: "2rem",
+                      borderRadius: "10px",
+                      background: "#0f1c14",
+                      color: "#ffffff",
+                    }}
+                  >
+                    <h3 className="sh wh" style={{ fontSize: "clamp(1.4rem, 2.6vw, 1.9rem)" }}>
+                      {block.heading}
+                    </h3>
+                    <p className="sp wh" style={{ maxWidth: "100%", margin: ".85rem 0 1.5rem" }}>
+                      {block.text}
+                    </p>
+                    <Link href={block.cta.href} className="btn-g" style={{ width: "fit-content" }}>
+                      <span>{block.cta.label}</span>
+                      <span>→</span>
+                    </Link>
+                  </div>
+                )}
+              </div>
+            </ScrollReveal>
+          </section>
+        );
+      })}
+
+      {/* ═══ FAQS (ACCORDIONS) ═══ */}
+      {post.faqs && post.faqs.length > 0 && (
+        <section className="cd-pkgs" style={{ paddingTop: 0 }}>
+          <ScrollReveal>
+            <div style={{ maxWidth: 920, margin: "0 auto" }}>
+              <div className="stag">
+                <span className="stagline"></span>
+                <span className="stagtxt">Frequently Asked Questions</span>
+              </div>
+              <h2 className="sh" style={{ marginBottom: "1.5rem" }}>
+                Quick <em>Answers</em>
+              </h2>
+              <div style={{ display: "grid", gap: ".85rem" }}>
+                {post.faqs.map((faq, i) => {
+                  const isOpen = openFaq === i;
+                  return (
+                    <div
+                      key={i}
+                      style={{
+                        borderRadius: "10px",
+                        background: "#ffffff",
+                        border: isOpen
+                          ? "1px solid rgba(201,168,76,.65)"
+                          : "1px solid rgba(0,0,0,.08)",
+                        overflow: "hidden",
+                        transition: "border-color 0.2s ease",
+                      }}
+                    >
+                      <button
+                        type="button"
+                        onClick={() => setOpenFaq(isOpen ? null : i)}
+                        aria-expanded={isOpen}
+                        style={{
+                          width: "100%",
+                          padding: "1.25rem 1.5rem",
+                          background: "transparent",
+                          border: "none",
+                          display: "flex",
+                          justifyContent: "space-between",
+                          alignItems: "center",
+                          gap: "1rem",
+                          textAlign: "left",
+                          cursor: "pointer",
+                        }}
+                      >
+                        <span
+                          style={{
+                            fontSize: "1.05rem",
+                            fontWeight: 600,
+                            color: "#0f1c14",
+                          }}
+                        >
+                          {faq.question}
+                        </span>
+                        <span
+                          style={{
+                            fontSize: "1.25rem",
+                            fontWeight: 500,
+                            color: "var(--gold-d)",
+                            flexShrink: 0,
+                            transform: isOpen ? "rotate(45deg)" : "rotate(0deg)",
+                            transition: "transform 0.2s ease",
+                          }}
+                        >
+                          +
+                        </span>
+                      </button>
+                      {isOpen && (
+                        <div style={{ padding: "0 1.5rem 1.35rem" }}>
+                          <p
+                            style={{
+                              margin: 0,
+                              fontSize: ".94rem",
+                              color: "#3b463f",
+                              lineHeight: 1.65,
+                            }}
+                          >
+                            {faq.answer}
+                          </p>
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </ScrollReveal>
+        </section>
+      )}
+
+      {/* ═══ TL;DR SUMMARY AT BOTTOM ═══ */}
+      {post.tldr && (
+        <section className="cd-pkgs" style={{ paddingTop: 0 }}>
+          <ScrollReveal>
+            <div style={{ maxWidth: 920, margin: "0 auto" }}>
+              <div
+                style={{
+                  padding: "1.65rem 1.85rem",
+                  borderRadius: "10px",
+                  background: "#0f1c14",
+                  color: "#ffffff",
+                  borderLeft: "4px solid var(--gold)",
+                }}
+              >
+                <div
+                  style={{
+                    fontSize: ".7rem",
+                    fontWeight: 700,
+                    letterSpacing: ".16em",
+                    textTransform: "uppercase",
+                    color: "var(--gold)",
+                    marginBottom: ".45rem",
+                  }}
+                >
+                  TL;DR · Key Takeaway
+                </div>
+                <p style={{ margin: 0, fontSize: "1rem", lineHeight: 1.65, color: "rgba(255,255,255,.92)" }}>
+                  {post.tldr}
+                </p>
+              </div>
+            </div>
+          </ScrollReveal>
+        </section>
+      )}
+    </main>
+  );
+}

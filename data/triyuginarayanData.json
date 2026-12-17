@@ -5,6 +5,32 @@
     "heading": "Triyuginarayan <em>Destination Wedding</em>",
     "subtitle": "Celebrate Your Love in the Land of Lord Shiva"
   },
+  "sliderPackages": [
+    {
+      "image": "/images/triyuginarayan/wedding/triyuginarayan-temple-wedding-couple.jpg",
+      "subtext": "Only Couple · 2 Days Stay with Meals · pandit ji & pooja & samgiri."
+    },
+    {
+      "image": "/images/triyuginarayan/wedding/triyuginarayan-vedic-wedding-ceremony.jpg",
+      "subtext": "Up to 10 guests · 2 days · marigold-brass decor."
+    },
+    {
+      "image": "/images/triyuginarayan/wedding/triyuginarayan-himalayan-wedding-rituals.jpg",
+      "subtext": "Up to 20 guests · 3 days · full Vedic ritual package."
+    },
+    {
+      "image": "/images/triyuginarayan/wedding/triyuginarayan-destination-wedding-mandap.jpg",
+      "subtext": "Up to 30 guests · 3 days · twin-pandit team."
+    },
+    {
+      "image": "/images/triyuginarayan/wedding/triyuginarayan-traditional-vivah-uttarakhand.jpg",
+      "subtext": "Up to 40 guests · 4 days · sangeet evening included."
+    },
+    {
+      "image": "/images/triyuginarayan/wedding/triyuginarayan-akhand-dhuni-wedding.jpg",
+      "subtext": "Up to 50 guests · 4 days · our most-booked tier."
+    }
+  ],
   "intro": {
     "tagline": "Eternal Union",
     "heading": "Celebrate Your Love<br><em>in the Land of Lord Shiva</em>",
@@ -52,7 +78,7 @@
       "Planning a destination wedding in the mountains requires attention to several details, from guest transportation and accommodation to decoration and wedding-day arrangements.",
       "At Musafir Trails, we help coordinate different aspects of your Triyuginarayan destination wedding so that you and your family can focus on enjoying the occasion."
     ],
-    "listHeading": "Our wedding planning assistance can include:",
+    "listHeading": "Our wedding planning assistance includes:",
     "items": [
       "Traditional wedding mandap and decoration arrangements.",
       "Floral decoration and wedding setup.",
@@ -82,10 +108,22 @@
     "heading": "How to Reach Triyuginarayan<br><em>for a Destination Wedding</em>",
     "intro": "Triyuginarayan is situated in the Rudraprayag district of Uttarakhand. The destination can be reached by road from major travel points in the state.",
     "distances": [
-      { "from": "From Rishikesh", "distance": "Approximately 200 km." },
-      { "from": "From Haridwar", "distance": "Approximately 220 km." },
-      { "from": "From Dehradun", "distance": "Approximately 250 km." },
-      { "from": "From Delhi", "distance": "Approximately 450–470 km." }
+      {
+        "from": "From Rishikesh",
+        "distance": "Approximately 200 km."
+      },
+      {
+        "from": "From Haridwar",
+        "distance": "Approximately 220 km."
+      },
+      {
+        "from": "From Dehradun",
+        "distance": "Approximately 250 km."
+      },
+      {
+        "from": "From Delhi",
+        "distance": "Approximately 450–470 km."
+      }
     ],
     "note": "Travel distances and journey times may vary depending on the route and road conditions.",
     "closing": "Musafir Trails can assist with private taxi services, guest transportation and group travel arrangements from Dehradun, Haridwar, Rishikesh and other major pickup locations."

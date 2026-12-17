@@ -236,7 +236,7 @@ export default function Home() {
               dangerouslySetInnerHTML={{ __html: adventureTours.heading }}
             />
           </ScrollReveal>
-          <Link href="/tours-in-uttrakhand" className="btn-g">
+          <Link href="/tours-in-uttarakhand" className="btn-g">
             <span>{adventureTours.ctaLabel || "View All Himalayan Packages"}</span>
             <span>→</span>
           </Link>
@@ -251,7 +251,7 @@ export default function Home() {
                   <span className="tbdg">{tour.badge}</span>
                   <h3 className="tnm">{tour.name}</h3>
                   {tour.description && <p className="tdsc">{tour.description}</p>}
-                  <Link href="/tours-in-uttrakhand" className="tlnk">
+                  <Link href="/tours-in-uttarakhand" className="tlnk">
                     {tour.linkText || `Inquire About ${tour.name}`} <span className="tlnk-arr">→</span>
                   </Link>
                 </div>

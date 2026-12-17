@@ -23,7 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.95,
     },
     {
-      url: `${baseUrl}/tours-in-uttrakhand`,
+      url: `${baseUrl}/tours-in-uttarakhand`,
       lastModified: new Date(),
       changeFrequency: "weekly",
       priority: 0.9,

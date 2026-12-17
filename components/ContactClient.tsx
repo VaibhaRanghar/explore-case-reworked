@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import PageBanner from "@/components/PageBanner";
 import ScrollReveal from "@/components/ScrollReveal";
 import contactData from "@/data/contactData.json";
@@ -10,8 +11,58 @@ export default function ContactClient() {
   const { banner, serviceOptions, offices, faq } = contactData;
   const { phone, email, address, hours, socialLinks, whatsappNumber } = siteData;
 
-  const handleSubmit = () => {
-    alert("Thank you! We will contact you within 24 hours.");
+  const [form, setForm] = useState({
+    name: "",
+    phone: "",
+    email: "",
+    service: "",
+    travelDate: "",
+    travelers: "",
+    message: "",
+  });
+  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
+  const [feedback, setFeedback] = useState("");
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!form.name.trim() || !form.phone.trim() || !form.email.trim()) {
+      setStatus("error");
+      setFeedback("Please fill in your name, phone number, and email address.");
+      return;
+    }
+
+    setStatus("submitting");
+    setFeedback("");
+
+    try {
+      const res = await fetch("/api/sendEmail", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
+      const data = await res.json();
+
+      if (!res.ok || !data.success) {
+        throw new Error(data.error || "Failed to send enquiry.");
+      }
+
+      setStatus("success");
+      setFeedback("Thank you! Your enquiry has been sent. We will contact you within 24 hours.");
+      setForm({
+        name: "",
+        phone: "",
+        email: "",
+        service: "",
+        travelDate: "",
+        travelers: "",
+        message: "",
+      });
+    } catch (err) {
+      setStatus("error");
+      setFeedback(
+        err instanceof Error ? err.message : "Something went wrong. Please try again or contact us on WhatsApp."
+      );
+    }
   };
 
   return (
@@ -104,18 +155,45 @@ export default function ContactClient() {
           <h2 className="sh" style={{ fontSize: "2rem" }}>
             Book or <em>Enquire</em>
           </h2>
-          <div className="fform">
+          <form className="fform" onSubmit={handleSubmit}>
             <div className="frow">
-              <input className="fi" type="text" placeholder="Your Full Name" />
-              <input className="fi" type="tel" placeholder="Phone Number" />
+              <input
+                className="fi"
+                type="text"
+                placeholder="Your Full Name *"
+                value={form.name}
+                onChange={(e) => setForm({ ...form, name: e.target.value })}
+                required
+              />
+              <input
+                className="fi"
+                type="tel"
+                placeholder="Phone Number *"
+                value={form.phone}
+                onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                required
+              />
             </div>
-            <input className="fi" type="email" placeholder="Email Address" />
-            <select className="fsel" defaultValue="">
+            <input
+              className="fi"
+              type="email"
+              placeholder="Email Address *"
+              value={form.email}
+              onChange={(e) => setForm({ ...form, email: e.target.value })}
+              required
+            />
+            <select
+              className="fsel"
+              value={form.service}
+              onChange={(e) => setForm({ ...form, service: e.target.value })}
+            >
               <option value="" disabled>
                 Select Service
               </option>
               {serviceOptions.map((opt) => (
-                <option key={opt}>{opt}</option>
+                <option key={opt} value={opt}>
+                  {opt}
+                </option>
               ))}
             </select>
             <div className="frow">
@@ -123,19 +201,42 @@ export default function ContactClient() {
                 className="fi"
                 type="text"
                 placeholder="Travel Date (approx.)"
+                value={form.travelDate}
+                onChange={(e) => setForm({ ...form, travelDate: e.target.value })}
               />
               <input
                 className="fi"
                 type="number"
                 placeholder="No. of Travelers"
+                value={form.travelers}
+                onChange={(e) => setForm({ ...form, travelers: e.target.value })}
               />
             </div>
             <textarea
               className="fta"
               placeholder="Tell us about your trip..."
+              value={form.message}
+              onChange={(e) => setForm({ ...form, message: e.target.value })}
             ></textarea>
-            <button className="fsub" onClick={handleSubmit}>
-              <span>Send Enquiry</span>
+            {feedback && (
+              <p
+                style={{
+                  fontSize: ".88rem",
+                  padding: ".75rem 1rem",
+                  borderRadius: "6px",
+                  background:
+                    status === "success"
+                      ? "rgba(22, 163, 74, 0.12)"
+                      : "rgba(220, 38, 38, 0.12)",
+                  color: status === "success" ? "#166534" : "#991b1b",
+                  margin: 0,
+                }}
+              >
+                {feedback}
+              </p>
+            )}
+            <button className="fsub" type="submit" disabled={status === "submitting"}>
+              <span>{status === "submitting" ? "Sending..." : "Send Enquiry"}</span>
             </button>
             <a
               href={`https://api.whatsapp.com/send/?phone=${whatsappNumber}&text=Hello%2C+I+would+like+to+book+a+package!`}
@@ -145,7 +246,7 @@ export default function ContactClient() {
             >
               <span>💬 Chat on WhatsApp Instead</span>
             </a>
-          </div>
+          </form>
         </ScrollReveal>
       </div>
 

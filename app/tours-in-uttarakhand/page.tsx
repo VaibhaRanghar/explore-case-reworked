@@ -16,13 +16,13 @@ export const metadata: Metadata = {
     "Treks in Uttarakhand",
   ],
   alternates: {
-    canonical: "/tours-in-uttrakhand",
+    canonical: "/tours-in-uttarakhand",
   },
   openGraph: {
     title: "Uttarakhand Tour Packages & Treks | Musafir Trails",
     description:
       "Explore top Uttarakhand adventure tour packages — Valley of Flowers, Rishikesh, Chopta, Corbett Safari, & Auli.",
-    url: "https://www.themusafirtrails.com/tours-in-uttrakhand",
+    url: "https://www.themusafirtrails.com/tours-in-uttarakhand",
     siteName: "The Musafir Trails",
   },
 };

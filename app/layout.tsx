@@ -86,7 +86,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" data-scroll-behavior="smooth">
       <body className={`${dmSans.variable} ${playfair.variable}`}>
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-4VHGEWP2MG"

@@ -24,7 +24,7 @@
     },
     {
       "label": "Tours",
-      "href": "/tours-in-uttrakhand"
+      "href": "/tours-in-uttarakhand"
     },
     {
       "label": "Taxi",
@@ -33,6 +33,10 @@
     {
       "label": "Destination Wedding",
       "href": "/triyuginarayan-destination-wedding"
+    },
+    {
+      "label": "Blog",
+      "href": "/blog"
     },
     {
       "label": "Contact",
@@ -66,7 +70,7 @@
       },
       {
         "label": "Tour Packages",
-        "href": "/tours-in-uttrakhand"
+        "href": "/tours-in-uttarakhand"
       },
       {
         "label": "Char Dham Yatra",

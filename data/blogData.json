@@ -1,0 +1,149 @@
+{
+  "banner": {
+    "image": "/images/chardham/chardham-route.jpg",
+    "tagline": "Travel Guides & Insights",
+    "heading": "Musafir Trails <em>Blog</em>",
+    "subtitle": "Practical route guides, vehicle comparisons, and planning tips for Uttarakhand & the Himalayas."
+  },
+  "posts": [
+    {
+      "slug": "char-dham-yatra-taxi-from-dehradun",
+      "title": "Char Dham Yatra Taxi From Dehradun: Route, Cars and Rates",
+      "metaTitle": "Char Dham Yatra Taxi From Dehradun: 2027 Guide",
+      "metaDescription": "Plan your Char Dham Yatra by taxi from Dehradun. See an 11-day route, car options, per km rates and registration steps before you book.",
+      "keywords": [
+        "Char Dham Yatra taxi from Dehradun",
+        "Char Dham taxi service",
+        "Char Dham car rental Dehradun",
+        "Innova Crysta for Char Dham",
+        "Tempo Traveller for Char Dham"
+      ],
+      "category": "Char Dham Guide",
+      "publishedAt": "2027 Guide",
+      "readTime": "5 min read",
+      "image": "/images/chardham/chardham-route.jpg",
+      "imageAlt": "Char Dham Yatra taxi from Dehradun route from Yamunotri to Badrinath",
+      "tldr": "A Char Dham Yatra taxi from Dehradun takes about 11 days for all four shrines. Choose a car from our taxi fleet or a full Char Dham package.",
+      "intro": [
+        "Are your parents asking to do the Char Dham next summer? Registration is compulsory for every pilgrim and vehicle, as the official Uttarakhand registration portal states.",
+        "A Char Dham Yatra taxi from Dehradun gives your family its own car, driver and pace. The hard part is knowing how long it takes, where the road ends and which car fits.",
+        "This post will walk you through an 11-day route, the car options and the rates. You will also learn what to settle before you pay an advance."
+      ],
+      "blocks": [
+        {
+          "type": "timeline",
+          "theme": "dark",
+          "kicker": "The route runs west to east across Garhwal",
+          "heading": "Which route does a Char Dham taxi take from Dehradun?",
+          "intro": "A Char Dham taxi from Dehradun usually goes to Yamunotri first, then Gangotri, Kedarnath and Badrinath. This order moves from west to east, so you avoid doubling back.",
+          "items": [
+            { "label": "Day 1", "text": "Dehradun to Barkot." },
+            { "label": "Day 2", "text": "Yamunotri from Janki Chatti, back to Barkot." },
+            { "label": "Day 3", "text": "Barkot to Uttarkashi." },
+            { "label": "Day 4", "text": "Gangotri and back to Uttarkashi." },
+            { "label": "Day 5", "text": "Uttarkashi to Guptkashi." },
+            { "label": "Day 6", "text": "Sonprayag, then on to Kedarnath." },
+            { "label": "Day 7", "text": "Kedarnath back to Guptkashi." },
+            { "label": "Day 8", "text": "Guptkashi to Badrinath." },
+            { "label": "Day 9", "text": "Badrinath darshan, drive to Rudraprayag." },
+            { "label": "Day 10", "text": "Rudraprayag to Rishikesh." },
+            { "label": "Day 11", "text": "Rishikesh to Dehradun." }
+          ],
+          "note": "Treat this plan as a starting point, because weather and road work can change a day. Keep one spare day if senior citizens are travelling with you.",
+          "subSection": {
+            "heading": "Can a taxi take you all the way to Kedarnath?",
+            "paragraphs": [
+              "No, a taxi cannot take you all the way to Kedarnath, because private cars stop at Sonprayag. You take a local shared vehicle to Gaurikund and then walk about 16 km, or choose another way up.",
+              "The last stretch to Yamunotri is also on foot, with a 6 km walk from Janki Chatti. Helicopter seats for Kedarnath are booked through the government's official booking portal, so plan them early."
+            ]
+          }
+        },
+        {
+          "type": "table",
+          "theme": "light",
+          "kicker": "The right car depends on your group",
+          "heading": "Which car is best for the Char Dham Yatra?",
+          "intro": "The best car for the Char Dham Yatra is the one that seats your group and bags with room to spare. Long hill days feel much harder in a packed car.",
+          "headers": ["Car", "Seats Listed", "Outstation Rate per km"],
+          "rows": [
+            ["Swift or Dzire", "4", "Rs 15"],
+            ["Ertiga", "7", "Rs 12"],
+            ["Innova Crysta", "7", "Rs 21"],
+            ["Tempo Traveller", "12", "Rs 27"],
+            ["Force Urbania", "17", "Rs 33"]
+          ],
+          "paragraphs": [
+            "A small family with light bags can look at the Ertiga. Parents who need more comfort may prefer the Innova Crysta.",
+            "Groups of eight or more should look at the Tempo Traveller or Urbania. Ask for a quote on our taxi service page, since the final fare depends on your route and dates."
+          ],
+          "cta": {
+            "label": "Explore Dehradun Taxi Fleet",
+            "href": "/taxi-services-in-dehradun"
+          }
+        },
+        {
+          "type": "cards",
+          "theme": "dark",
+          "kicker": "A clear quote saves trouble on the road",
+          "heading": "What should you check before booking a Char Dham taxi?",
+          "intro": "You should check what the fare covers before booking a Char Dham taxi. Ask for the answers in writing, on WhatsApp or email.",
+          "items": [
+            { "label": "Fare basis", "detail": "Per km or one fixed price for all days." },
+            { "label": "Extra costs", "detail": "Driver stay, tolls, parking and night charges." },
+            { "label": "Road delays", "detail": "Who pays if a landslide adds a day." },
+            { "label": "Driver experience", "detail": "How many seasons on the yatra route." }
+          ],
+          "closing": "Specific questions get you a quote you can compare. They also stop small charges from surprising you on the last day.",
+          "subSection": {
+            "heading": "When do the Char Dham temples open in 2027?",
+            "paragraphs": [
+              "The Char Dham temples usually open around April or May, and the 2027 dates had not been announced in December 2026. Check the official dates before you fix leave or buy train tickets.",
+              "May and June are busy months. September and October can be a calmer choice after the monsoon."
+            ]
+          }
+        },
+        {
+          "type": "cta",
+          "theme": "light",
+          "heading": "Plan the car first and the rest gets easier",
+          "text": "A Char Dham Yatra taxi from Dehradun works well when the route, car and fare are settled early. Send your dates and group size through our contact page for a quote.",
+          "cta": {
+            "label": "Request a Quote",
+            "href": "/contact"
+          }
+        },
+        {
+          "type": "cards",
+          "theme": "light",
+          "heading": "Why families book with The Musafir Trails",
+          "intro": "The Musafir Trails is a Dehradun travel agency offering cabs, Char Dham packages and Uttarakhand tours. You can book only a car, or let the team arrange the stay as well.",
+          "items": [
+            { "label": "Fleet choice", "detail": "Sedans, MUVs, Tempo Traveller and Urbania." },
+            { "label": "Package options", "detail": "Do Dham, full Char Dham and Kedarnath helicopter." },
+            { "label": "Stay support", "detail": "Hotels and dharamshalas near the shrines." },
+            { "label": "Paperwork help", "detail": "Registration and passes handled for package guests." }
+          ],
+          "closing": "See the Char Dham packages if you want one booking for the whole trip. Choose the taxi service if you have already planned your stays.",
+          "ctas": [
+            { "label": "View Char Dham Packages", "href": "/chardham-yatra" },
+            { "label": "View Taxi Services", "href": "/taxi-services-in-dehradun" }
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "question": "How many days does the Char Dham Yatra take by taxi?",
+          "answer": "Plan about 10 to 11 days for all four shrines from Dehradun. Add a spare day for weather or senior travellers."
+        },
+        {
+          "question": "Is registration needed if I travel by private taxi?",
+          "answer": "Yes, both pilgrims and vehicles must be registered before the journey. The process is free on the official government portal."
+        },
+        {
+          "question": "Can I book a taxi for only two Dhams?",
+          "answer": "Yes, you can plan a Do Dham trip to Kedarnath and Badrinath. Ask for a Char Dham Yatra taxi from Dehradun quote with only those two stops."
+        }
+      ]
+    }
+  ]
+}

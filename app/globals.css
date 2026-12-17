@@ -44,12 +44,12 @@ nav.on,nav.solid{padding:.9rem 4rem;background:rgba(8,18,11,.96);backdrop-filter
 .standalone-logo-wrapper{position:fixed;top:0;left:4rem;z-index:510;display:block;text-decoration:none;will-change:transform,opacity;transition:transform .15s ease-out,opacity .15s ease-out;box-shadow:0 12px 36px rgba(0,0,0,.3);border-bottom-left-radius:6px;border-bottom-right-radius:6px;overflow:hidden}
 .standalone-logo-img{width:125px;height:auto;display:block;object-fit:contain}
 
-.nav-links{display:flex;gap:2.2rem;list-style:none;align-items:center}
-.nav-links a{color:rgba(255,255,255,.6);text-decoration:none;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;position:relative;transition:color .3s;cursor:pointer;padding:.3rem 0}
+.nav-links{display:flex;gap:1.5rem;list-style:none;align-items:center}
+.nav-links a{color:rgba(255,255,255,.6);text-decoration:none;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;position:relative;transition:color .3s;cursor:pointer;padding:.3rem 0}
 .nav-links a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:1px;background:var(--gold);transition:width .4s cubic-bezier(.4,0,.2,1)}
 .nav-links a:hover,.nav-links a.active{color:var(--gold-l)}
 .nav-links a:hover::after,.nav-links a.active::after{width:100%}
-.ncta{background:var(--gold)!important;color:var(--forest)!important;padding:.5rem 1.5rem!important;font-weight:500!important;border-radius:1px;transition:all .3s!important}
+.ncta{background:var(--gold)!important;color:var(--forest)!important;padding:.5rem 1.3rem!important;font-weight:500!important;white-space:nowrap;border-radius:1px;transition:all .3s!important}
 .ncta::after{display:none!important}
 .ncta:hover{background:var(--gold-l)!important;transform:translateY(-1px);box-shadow:0 6px 20px rgba(201,168,76,.3)!important}
 .ham{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;background:none;border:none}
