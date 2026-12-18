@@ -1,9 +1,36 @@
 "use client";
 
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import Link from "next/link";
 import PageBanner from "@/components/PageBanner";
 import ScrollReveal from "@/components/ScrollReveal";
+
+function renderLinkedText(text: string, linkToWedding: boolean) {
+  if (!linkToWedding) return text;
+  const regex =
+    /(Triyuginarayan destination wedding|destination wedding at Triyuginarayan Temple|Triyuginarayan Temple wedding|Triyuginarayan wedding)/gi;
+  if (!regex.test(text)) return text;
+  const parts = text.split(regex);
+  return parts.map((part, idx) =>
+    idx % 2 === 1 ? (
+      <Link
+        key={idx}
+        href="/triyuginarayan-destination-wedding"
+        style={{
+          color: "inherit",
+          textDecoration: "underline",
+          textDecorationColor: "var(--gold)",
+          textUnderlineOffset: "3px",
+          fontWeight: 600,
+        }}
+      >
+        {part}
+      </Link>
+    ) : (
+      <Fragment key={idx}>{part}</Fragment>
+    )
+  );
+}
 
 export type BlogBlock =
   | {
@@ -12,6 +39,8 @@ export type BlogBlock =
       kicker?: string;
       heading: string;
       paragraphs: string[];
+      bullets?: string[];
+      closingParagraphs?: string[];
       cta?: { label: string; href: string };
     }
   | {
@@ -20,7 +49,7 @@ export type BlogBlock =
       kicker?: string;
       heading: string;
       intro?: string;
-      items: { label: string; text: string }[];
+      items: { label: string; text: string; bullets?: string[] }[];
       note?: string;
       subSection?: { heading: string; paragraphs: string[] };
     }
@@ -73,6 +102,7 @@ export interface BlogPost {
 
 export default function BlogPostClient({ post }: { post: BlogPost }) {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const isTriyuginarayan = post.slug.includes("triyuginarayan");
 
   return (
     <main>
@@ -106,7 +136,7 @@ export default function BlogPostClient({ post }: { post: BlogPost }) {
             <div style={{ display: "grid", gap: "1rem" }}>
               {post.intro.map((p, i) => (
                 <p key={i} className="sp" style={{ maxWidth: "100%" }}>
-                  {p}
+                  {renderLinkedText(p, isTriyuginarayan)}
                 </p>
               ))}
             </div>
@@ -136,14 +166,53 @@ export default function BlogPostClient({ post }: { post: BlogPost }) {
                         </span>
                       </div>
                     )}
-                    <h2 className={`sh ${isDark ? "wh" : ""}`}>{block.heading}</h2>
+                    <h2 className={`sh ${isDark ? "wh" : ""}`}>{renderLinkedText(block.heading, isTriyuginarayan)}</h2>
                     <div style={{ display: "grid", gap: "1rem", marginTop: "1rem" }}>
                       {block.paragraphs.map((p, i) => (
                         <p key={i} className={`sp ${isDark ? "wh" : ""}`} style={{ maxWidth: "100%" }}>
-                          {p}
+                          {renderLinkedText(p, isTriyuginarayan)}
                         </p>
                       ))}
                     </div>
+                    {block.bullets && block.bullets.length > 0 && (
+                      <ul
+                        style={{
+                          listStyle: "none",
+                          padding: 0,
+                          margin: "1.25rem 0",
+                          display: "grid",
+                          gap: ".55rem",
+                        }}
+                      >
+                        {block.bullets.map((b, i) => (
+                          <li
+                            key={i}
+                            style={{
+                              display: "flex",
+                              gap: ".6rem",
+                              alignItems: "flex-start",
+                              fontSize: ".95rem",
+                              lineHeight: 1.6,
+                              color: isDark ? "rgba(255,255,255,.9)" : "#2b362f",
+                            }}
+                          >
+                            <span style={{ color: isDark ? "var(--gold)" : "var(--gold-d)", fontWeight: 700 }}>
+                              ✦
+                            </span>
+                            <span>{renderLinkedText(b, isTriyuginarayan)}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                    {block.closingParagraphs && block.closingParagraphs.length > 0 && (
+                      <div style={{ display: "grid", gap: "1rem", marginTop: "1rem" }}>
+                        {block.closingParagraphs.map((p, i) => (
+                          <p key={i} className={`sp ${isDark ? "wh" : ""}`} style={{ maxWidth: "100%" }}>
+                            {renderLinkedText(p, isTriyuginarayan)}
+                          </p>
+                        ))}
+                      </div>
+                    )}
                     {block.cta && (
                       <div style={{ marginTop: "1.6rem" }}>
                         <Link href={block.cta.href} className="btn-g" style={{ width: "fit-content" }}>
@@ -171,7 +240,7 @@ export default function BlogPostClient({ post }: { post: BlogPost }) {
                     <h2 className={`sh ${isDark ? "wh" : ""}`}>{block.heading}</h2>
                     {block.intro && (
                       <p className={`sp ${isDark ? "wh" : ""}`} style={{ maxWidth: "100%", margin: "1rem 0 2rem" }}>
-                        {block.intro}
+                        {renderLinkedText(block.intro, isTriyuginarayan)}
                       </p>
                     )}
                     <div style={{ display: "grid", gap: ".65rem" }}>
@@ -200,9 +269,39 @@ export default function BlogPostClient({ post }: { post: BlogPost }) {
                           >
                             {d.label}
                           </span>
-                          <span style={{ color: isDark ? "rgba(255,255,255,.92)" : "#1a241e", fontSize: ".95rem" }}>
-                            {d.text}
-                          </span>
+                          <div>
+                            <span style={{ color: isDark ? "rgba(255,255,255,.95)" : "#0f1c14", fontSize: ".98rem", fontWeight: d.bullets ? 600 : 400 }}>
+                              {d.text}
+                            </span>
+                            {d.bullets && d.bullets.length > 0 && (
+                              <ul
+                                style={{
+                                  listStyle: "none",
+                                  padding: 0,
+                                  margin: ".65rem 0 0",
+                                  display: "grid",
+                                  gap: ".4rem",
+                                }}
+                              >
+                                {d.bullets.map((b, bIdx) => (
+                                  <li
+                                    key={bIdx}
+                                    style={{
+                                      display: "flex",
+                                      gap: ".5rem",
+                                      alignItems: "flex-start",
+                                      fontSize: ".9rem",
+                                      lineHeight: 1.55,
+                                      color: isDark ? "rgba(255,255,255,.84)" : "#3b463f",
+                                    }}
+                                  >
+                                    <span style={{ color: isDark ? "var(--gold)" : "var(--gold-d)" }}>•</span>
+                                    <span>{renderLinkedText(b, isTriyuginarayan)}</span>
+                                  </li>
+                                ))}
+                              </ul>
+                            )}
+                          </div>
                         </div>
                       ))}
                     </div>
@@ -225,7 +324,7 @@ export default function BlogPostClient({ post }: { post: BlogPost }) {
                         <div style={{ display: "grid", gap: ".9rem", marginTop: "1rem" }}>
                           {block.subSection.paragraphs.map((p, i) => (
                             <p key={i} className={`sp ${isDark ? "wh" : ""}`} style={{ maxWidth: "100%" }}>
-                              {p}
+                              {renderLinkedText(p, isTriyuginarayan)}
                             </p>
                           ))}
                         </div>
@@ -338,61 +437,77 @@ export default function BlogPostClient({ post }: { post: BlogPost }) {
                         </span>
                       </div>
                     )}
-                    <h2 className={`sh ${isDark ? "wh" : ""}`}>{block.heading}</h2>
+                    <h2 className={`sh ${isDark ? "wh" : ""}`}>{renderLinkedText(block.heading, isTriyuginarayan)}</h2>
                     {block.intro && (
                       <p className={`sp ${isDark ? "wh" : ""}`} style={{ maxWidth: "100%", margin: "1rem 0 1.8rem" }}>
-                        {block.intro}
+                        {renderLinkedText(block.intro, isTriyuginarayan)}
                       </p>
                     )}
                     <div
-                      style={{
-                        display: "grid",
-                        gridTemplateColumns:
-                          block.items.length === 4
-                            ? "repeat(auto-fit, minmax(340px, 1fr))"
-                            : "repeat(auto-fit, minmax(220px, 1fr))",
-                        gap: "1.1rem",
-                        marginBottom: "1.5rem",
-                      }}
+                      style={
+                        block.items.length === 4
+                          ? {
+                              display: "grid",
+                              gridTemplateColumns: "repeat(auto-fit, minmax(340px, 1fr))",
+                              gap: "1.1rem",
+                              marginBottom: "1.5rem",
+                            }
+                          : {
+                              display: "flex",
+                              flexWrap: "wrap",
+                              justifyContent: "center",
+                              gap: "1.15rem",
+                              marginBottom: "1.5rem",
+                            }
+                      }
                     >
-                      {block.items.map((item, i) => (
-                        <div
-                          key={i}
-                          style={{
-                            padding: "1.25rem",
-                            borderRadius: "8px",
-                            border: isDark ? "1px solid rgba(255,255,255,.12)" : "1px solid rgba(0,0,0,.08)",
-                            background: isDark ? "rgba(255,255,255,.04)" : "rgba(255,255,255,.82)",
-                          }}
-                        >
+                      {block.items.map((item, i) => {
+                        const isLong = item.detail.length > 140;
+                        return (
                           <div
+                            key={i}
                             style={{
-                              fontSize: ".72rem",
-                              fontWeight: 700,
-                              letterSpacing: ".12em",
-                              textTransform: "uppercase",
-                              color: isDark ? "var(--gold)" : "var(--gold-d)",
-                              marginBottom: ".4rem",
+                              ...(block.items.length !== 4
+                                ? {
+                                    flex: isLong ? "1 1 360px" : "1 1 240px",
+                                    maxWidth: isLong ? "445px" : "290px",
+                                  }
+                                : {}),
+                              padding: isLong ? "1.5rem 1.6rem" : "1.25rem",
+                              borderRadius: "10px",
+                              border: isDark ? "1px solid rgba(255,255,255,.12)" : "1px solid rgba(0,0,0,.08)",
+                              background: isDark ? "rgba(255,255,255,.04)" : "rgba(255,255,255,.88)",
                             }}
                           >
-                            {item.label}
+                            <div
+                              style={{
+                                fontSize: ".72rem",
+                                fontWeight: 700,
+                                letterSpacing: ".12em",
+                                textTransform: "uppercase",
+                                color: isDark ? "var(--gold)" : "var(--gold-d)",
+                                marginBottom: ".45rem",
+                              }}
+                            >
+                              {item.label}
+                            </div>
+                            <p
+                              style={{
+                                margin: 0,
+                                fontSize: ".93rem",
+                                color: isDark ? "rgba(255,255,255,.88)" : "#3b463f",
+                                lineHeight: 1.6,
+                              }}
+                            >
+                              {renderLinkedText(item.detail, isTriyuginarayan)}
+                            </p>
                           </div>
-                          <p
-                            style={{
-                              margin: 0,
-                              fontSize: ".92rem",
-                              color: isDark ? "rgba(255,255,255,.88)" : "#3b463f",
-                              lineHeight: 1.55,
-                            }}
-                          >
-                            {item.detail}
-                          </p>
-                        </div>
-                      ))}
+                        );
+                      })}
                     </div>
                     {block.closing && (
                       <p className={`sp ${isDark ? "wh" : ""}`} style={{ maxWidth: "100%" }}>
-                        {block.closing}
+                        {renderLinkedText(block.closing, isTriyuginarayan)}
                       </p>
                     )}
                     {block.ctas && block.ctas.length > 0 && (
@@ -419,7 +534,7 @@ export default function BlogPostClient({ post }: { post: BlogPost }) {
                         <div style={{ display: "grid", gap: ".9rem", marginTop: "1rem" }}>
                           {block.subSection.paragraphs.map((p, i) => (
                             <p key={i} className={`sp ${isDark ? "wh" : ""}`} style={{ maxWidth: "100%" }}>
-                              {p}
+                              {renderLinkedText(p, isTriyuginarayan)}
                             </p>
                           ))}
                         </div>
@@ -438,10 +553,10 @@ export default function BlogPostClient({ post }: { post: BlogPost }) {
                     }}
                   >
                     <h3 className="sh wh" style={{ fontSize: "clamp(1.4rem, 2.6vw, 1.9rem)" }}>
-                      {block.heading}
+                      {renderLinkedText(block.heading, isTriyuginarayan)}
                     </h3>
                     <p className="sp wh" style={{ maxWidth: "100%", margin: ".85rem 0 1.5rem" }}>
-                      {block.text}
+                      {renderLinkedText(block.text, isTriyuginarayan)}
                     </p>
                     <Link href={block.cta.href} className="btn-g" style={{ width: "fit-content" }}>
                       <span>{block.cta.label}</span>
@@ -532,7 +647,7 @@ export default function BlogPostClient({ post }: { post: BlogPost }) {
                               lineHeight: 1.65,
                             }}
                           >
-                            {faq.answer}
+                            {renderLinkedText(faq.answer, isTriyuginarayan)}
                           </p>
                         </div>
                       )}
@@ -572,13 +687,53 @@ export default function BlogPostClient({ post }: { post: BlogPost }) {
                   TL;DR · Key Takeaway
                 </div>
                 <p style={{ margin: 0, fontSize: "1rem", lineHeight: 1.65, color: "rgba(255,255,255,.92)" }}>
-                  {post.tldr}
+                  {renderLinkedText(post.tldr, isTriyuginarayan)}
                 </p>
               </div>
             </div>
           </ScrollReveal>
         </section>
       )}
+
+      {/* ═══ BOTTOM BOOK NOW & BLOG LINKS ═══ */}
+      <section className="cd-pkgs" style={{ paddingTop: 0 }}>
+        <ScrollReveal>
+          <div
+            style={{
+              maxWidth: 920,
+              margin: "0 auto",
+              display: "flex",
+              flexWrap: "wrap",
+              gap: "1rem",
+              alignItems: "center",
+            }}
+          >
+            <Link
+              href={isTriyuginarayan ? "/triyuginarayan-destination-wedding" : "/contact"}
+              className="btn-g"
+            >
+              <span>Book Now</span>
+              <span>→</span>
+            </Link>
+            <Link
+              href="/blog"
+              style={{
+                padding: ".9rem 1.6rem",
+                borderRadius: "2px",
+                border: "1px solid rgba(15,28,20,.25)",
+                color: "#0f1c14",
+                fontSize: ".76rem",
+                fontWeight: 600,
+                letterSpacing: ".14em",
+                textTransform: "uppercase",
+                textDecoration: "none",
+              }}
+            >
+              ← Back to All Blogs
+            </Link>
+          </div>
+        </ScrollReveal>
+      </section>
     </main>
   );
 }
