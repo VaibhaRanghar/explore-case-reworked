@@ -56,6 +56,7 @@ export default function TriyuginarayanClient() {
   const sliderRef = useRef<HTMLDivElement>(null);
   const [quote, setQuote] = useState({ name: "", weddingDate: "", guests: "" });
   const [quoteStatus, setQuoteStatus] = useState<"idle" | "filling" | "sent">("idle");
+  const [sentUrl, setSentUrl] = useState("");
 
   const scrollSlider = (dir: "left" | "right") => {
     if (!sliderRef.current) return;
@@ -74,17 +75,15 @@ export default function TriyuginarayanClient() {
     if (!quote.name.trim() || !quote.weddingDate || quote.weddingDate < minDate || !quote.guests) return;
 
     const text = `Hello Musafir Trails, I would like a quick quote for a Triyuginarayan Destination Wedding.\n• Name: ${quote.name}\n• Wedding Date: ${quote.weddingDate}\n• No. of Guests: ${quote.guests}`;
-    const waUrl = `https://wa.me/91${siteData.whatsappNumber}?text=${encodeURIComponent(text)}`;
+    const waUrl = `https://api.whatsapp.com/send?phone=91${siteData.whatsappNumber}&text=${encodeURIComponent(text)}`;
 
+    setSentUrl(waUrl);
     setQuoteStatus("filling");
     setTimeout(() => {
       setQuoteStatus("sent");
-    }, 650);
-    setTimeout(() => {
+      window.location.assign(waUrl);
       setQuote({ name: "", weddingDate: "", guests: "" });
-      setTimeout(() => setQuoteStatus("idle"), 1600);
-      window.location.href = waUrl;
-    }, 1450);
+    }, 800);
   };
 
   return (
@@ -334,36 +333,56 @@ export default function TriyuginarayanClient() {
               />
             </div>
 
-            <button
-              type="submit"
-              disabled={quoteStatus !== "idle"}
-              className={`qq-submit-btn ${quoteStatus !== "idle" ? "is-active" : ""}`}
-            >
-              <span className="qq-wave-fill" aria-hidden="true">
-                <svg
-                  className="qq-wave-svg"
-                  viewBox="0 0 240 24"
-                  preserveAspectRatio="none"
-                >
-                  <path
-                    d="M0,12 C30,2 60,22 90,12 C120,2 150,22 180,12 C210,2 225,18 240,12 L240,24 L0,24 Z"
-                    fill="#c9a84c"
+            {quoteStatus === "sent" && sentUrl ? (
+              <a
+                href={sentUrl}
+                className="qq-submit-btn is-active"
+                style={{ textDecoration: "none" }}
+              >
+                <span className="qq-wave-fill" aria-hidden="true">
+                  <span
+                    style={{
+                      display: "block",
+                      width: "100%",
+                      height: "100%",
+                      background: "#c9a84c",
+                    }}
                   />
-                </svg>
-                <span
-                  style={{
-                    display: "block",
-                    width: "100%",
-                    height: "100%",
-                    background: "#c9a84c",
-                    marginTop: "-1px",
-                  }}
-                />
-              </span>
-              <span className="qq-label">
-                {quoteStatus === "sent" ? "✓ Thank You!" : "Get a Quick Quote"}
-              </span>
-            </button>
+                </span>
+                <span className="qq-label">✓ Open WhatsApp →</span>
+              </a>
+            ) : (
+              <button
+                type="submit"
+                disabled={quoteStatus !== "idle"}
+                className={`qq-submit-btn ${quoteStatus !== "idle" ? "is-active" : ""}`}
+              >
+                <span className="qq-wave-fill" aria-hidden="true">
+                  <svg
+                    className="qq-wave-svg"
+                    viewBox="0 0 240 24"
+                    preserveAspectRatio="none"
+                  >
+                    <path
+                      d="M0,12 C30,2 60,22 90,12 C120,2 150,22 180,12 C210,2 225,18 240,12 L240,24 L0,24 Z"
+                      fill="#c9a84c"
+                    />
+                  </svg>
+                  <span
+                    style={{
+                      display: "block",
+                      width: "100%",
+                      height: "100%",
+                      background: "#c9a84c",
+                      marginTop: "-1px",
+                    }}
+                  />
+                </span>
+                <span className="qq-label">
+                  {quoteStatus === "filling" ? "✓ Thank You!" : "Get a Quick Quote"}
+                </span>
+              </button>
+            )}
           </form>
         </div>
       </section>
