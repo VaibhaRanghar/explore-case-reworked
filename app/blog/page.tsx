@@ -14,6 +14,19 @@ export const metadata: Metadata = {
       "Practical route guides, vehicle comparisons, and planning tips for Uttarakhand & the Himalayas.",
     url: "https://www.themusafirtrails.com/blog",
     siteName: "The Musafir Trails",
+    images: [
+      {
+        url: "/images/chardham/chardham-route.jpg",
+        alt: "The Musafir Trails Travel Guides & Uttarakhand Blog",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Blog & Travel Guides | The Musafir Trails",
+    description:
+      "Practical route guides, vehicle comparisons, and planning tips for Uttarakhand & the Himalayas.",
+    images: ["/images/chardham/chardham-route.jpg"],
   },
 };
 

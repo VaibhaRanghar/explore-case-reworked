@@ -22,6 +22,19 @@ export const metadata: Metadata = {
       "Celebrate your love in the land of Lord Shiva and Goddess Parvati. Thoughtfully planned Triyuginarayan wedding arrangements, guest stays, and travel.",
     url: "https://www.themusafirtrails.com/triyuginarayan-destination-wedding",
     siteName: "The Musafir Trails",
+    images: [
+      {
+        url: "/images/triyuginarayan/triyuginarayan-banner.jpg",
+        alt: "Triyuginarayan Temple Destination Wedding in Uttarakhand",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Triyuginarayan Destination Wedding | Musafir Trails",
+    description:
+      "Celebrate your love in the land of Lord Shiva and Goddess Parvati. Thoughtfully planned Triyuginarayan wedding arrangements, guest stays, and travel.",
+    images: ["/images/triyuginarayan/triyuginarayan-banner.jpg"],
   },
 };
 

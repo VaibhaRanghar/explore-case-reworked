@@ -1,7 +1,15 @@
 import type { MetadataRoute } from "next";
+import blogData from "@/data/blogData.json";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://www.themusafirtrails.com";
+
+  const blogEntries: MetadataRoute.Sitemap = blogData.posts.map((post) => ({
+    url: `${baseUrl}/blog/${post.slug}`,
+    lastModified: new Date(),
+    changeFrequency: "weekly",
+    priority: 0.8,
+  }));
 
   return [
     {
@@ -34,6 +42,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 0.85,
     },
+    {
+      url: `${baseUrl}/triyuginarayan-destination-wedding`,
+      lastModified: new Date(),
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/blog`,
+      lastModified: new Date(),
+      changeFrequency: "weekly",
+      priority: 0.85,
+    },
+    ...blogEntries,
     {
       url: `${baseUrl}/important-links`,
       lastModified: new Date(),

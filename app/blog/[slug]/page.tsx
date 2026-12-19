@@ -29,6 +29,18 @@ export async function generateMetadata({
       url: `https://www.themusafirtrails.com/blog/${post.slug}`,
       siteName: "The Musafir Trails",
       type: "article",
+      images: [
+        {
+          url: post.image,
+          alt: post.imageAlt,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: post.metaTitle,
+      description: post.metaDescription,
+      images: [post.image],
     },
   };
 }

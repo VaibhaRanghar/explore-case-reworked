@@ -66,21 +66,24 @@ export default function TriyuginarayanClient() {
     });
   };
 
+  const now = new Date();
+  const minDate = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+
   const handleQuickQuote = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!quote.name.trim() || !quote.weddingDate || !quote.guests) return;
+    if (!quote.name.trim() || !quote.weddingDate || quote.weddingDate < minDate || !quote.guests) return;
 
-    const text = `Hello Musafir Trails, I would like a quick quote for a Triyuginarayan Destination Wedding.%0A• Name: ${encodeURIComponent(quote.name)}%0A• Wedding Date: ${encodeURIComponent(quote.weddingDate)}%0A• No. of Guests: ${encodeURIComponent(quote.guests)}`;
-    const waUrl = `https://api.whatsapp.com/send/?phone=91${siteData.whatsappNumber}&text=${text}`;
+    const text = `Hello Musafir Trails, I would like a quick quote for a Triyuginarayan Destination Wedding.\n• Name: ${quote.name}\n• Wedding Date: ${quote.weddingDate}\n• No. of Guests: ${quote.guests}`;
+    const waUrl = `https://wa.me/91${siteData.whatsappNumber}?text=${encodeURIComponent(text)}`;
 
     setQuoteStatus("filling");
     setTimeout(() => {
       setQuoteStatus("sent");
     }, 650);
     setTimeout(() => {
-      window.open(waUrl, "_blank", "noopener,noreferrer");
       setQuote({ name: "", weddingDate: "", guests: "" });
       setTimeout(() => setQuoteStatus("idle"), 1600);
+      window.location.href = waUrl;
     }, 1450);
   };
 
@@ -285,6 +288,7 @@ export default function TriyuginarayanClient() {
               <input
                 type="date"
                 required
+                min={minDate}
                 value={quote.weddingDate}
                 onChange={(e) => setQuote({ ...quote, weddingDate: e.target.value })}
                 style={{
@@ -454,7 +458,7 @@ export default function TriyuginarayanClient() {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={item.image}
-                  alt="Triyuginarayan Wedding Package"
+                  alt={`Triyuginarayan Destination Wedding — ${item.subtext}`}
                   style={{ width: "100%", height: "320px", objectFit: "cover", display: "block" }}
                 />
                 <div
