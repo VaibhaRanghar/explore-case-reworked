@@ -5,7 +5,56 @@ import Link from "next/link";
 import PageBanner from "@/components/PageBanner";
 import ScrollReveal from "@/components/ScrollReveal";
 
+const linkStyle = {
+  color: "inherit",
+  textDecoration: "underline",
+  textDecorationColor: "var(--gold)",
+  textUnderlineOffset: "3px",
+  fontWeight: 600,
+} as const;
+
 function renderLinkedText(text: string, linkToWedding: boolean) {
+  // Parse explicit Markdown links: [label](url)
+  const mdRegex = /\[([^\]]+)\]\((https?:\/\/[^\s)]+|\/[^\s)]*)\)/g;
+  if (mdRegex.test(text)) {
+    mdRegex.lastIndex = 0;
+    const nodes: React.ReactNode[] = [];
+    let lastIndex = 0;
+    let match: RegExpExecArray | null;
+    let key = 0;
+    while ((match = mdRegex.exec(text)) !== null) {
+      if (match.index > lastIndex) {
+        nodes.push(<Fragment key={key++}>{text.slice(lastIndex, match.index)}</Fragment>);
+      }
+      const label = match[1];
+      const rawUrl = match[2];
+      const internalPath = rawUrl.startsWith("https://www.themusafirtrails.com")
+        ? rawUrl.replace("https://www.themusafirtrails.com", "") || "/"
+        : rawUrl.startsWith("/")
+        ? rawUrl
+        : null;
+
+      if (internalPath) {
+        nodes.push(
+          <Link key={key++} href={internalPath} style={linkStyle}>
+            {label}
+          </Link>
+        );
+      } else {
+        nodes.push(
+          <a key={key++} href={rawUrl} target="_blank" rel="noopener noreferrer" style={linkStyle}>
+            {label}
+          </a>
+        );
+      }
+      lastIndex = match.index + match[0].length;
+    }
+    if (lastIndex < text.length) {
+      nodes.push(<Fragment key={key++}>{text.slice(lastIndex)}</Fragment>);
+    }
+    return nodes;
+  }
+
   if (!linkToWedding) return text;
   const regex =
     /(Triyuginarayan destination wedding|destination wedding at Triyuginarayan Temple|Triyuginarayan Temple wedding|Triyuginarayan wedding)/gi;
@@ -13,17 +62,7 @@ function renderLinkedText(text: string, linkToWedding: boolean) {
   const parts = text.split(regex);
   return parts.map((part, idx) =>
     idx % 2 === 1 ? (
-      <Link
-        key={idx}
-        href="/triyuginarayan-destination-wedding"
-        style={{
-          color: "inherit",
-          textDecoration: "underline",
-          textDecorationColor: "var(--gold)",
-          textUnderlineOffset: "3px",
-          fontWeight: 600,
-        }}
-      >
+      <Link key={idx} href="/triyuginarayan-destination-wedding" style={linkStyle}>
         {part}
       </Link>
     ) : (
@@ -43,6 +82,7 @@ export type BlogBlock =
       closingParagraphs?: string[];
       image?: { src: string; alt: string; caption?: string };
       imageSide?: "left" | "right";
+      layout?: "split" | "wide";
       cta?: { label: string; href: string };
     }
   | {
@@ -164,20 +204,88 @@ export default function BlogPostClient({ post }: { post: BlogPost }) {
           >
             <ScrollReveal>
               <div style={{ maxWidth: 960, margin: "0 auto" }}>
-                {block.type === "text" && (
-                  <div
-                    style={
-                      block.image
-                        ? {
-                            display: "grid",
-                            gridTemplateColumns: "repeat(auto-fit, minmax(290px, 1fr))",
-                            gap: "2.4rem",
-                            alignItems: "center",
-                          }
-                        : undefined
+                {block.type === "text" && (() => {
+                  const useWideLayout = block.layout === "wide";
+
+                  const renderFormattedBullet = (b: string) => {
+                    const colonIdx = b.indexOf(":");
+                    if (colonIdx > 0 && colonIdx <= 28 && !b.slice(0, colonIdx).includes("http")) {
+                      const prefix = b.slice(0, colonIdx + 1);
+                      const rest = b.slice(colonIdx + 1);
+                      return (
+                        <>
+                          <strong style={{ color: isDark ? "var(--gold)" : "#0f1c14", fontWeight: 600 }}>
+                            {prefix}
+                          </strong>
+                          {renderLinkedText(rest, isTriyuginarayan)}
+                        </>
+                      );
                     }
-                  >
-                    <div style={{ order: block.imageSide === "left" ? 2 : 1 }}>
+                    return renderLinkedText(b, isTriyuginarayan);
+                  };
+
+                  const renderClosingItem = (p: string, i: number) => {
+                    const isWarning = /^beware of scams:/i.test(p.trim());
+                    const isTip = /^tip:/i.test(p.trim());
+                    if (isWarning || isTip) {
+                      const colonIdx = p.indexOf(":");
+                      const label = p.slice(0, colonIdx + 1);
+                      const body = p.slice(colonIdx + 1).trim();
+                      const accent = isWarning ? "#e07a5f" : "var(--gold)";
+                      const bg = isWarning
+                        ? isDark
+                          ? "rgba(224,122,95,.1)"
+                          : "rgba(224,122,95,.08)"
+                        : isDark
+                        ? "rgba(201,168,76,.1)"
+                        : "rgba(201,168,76,.1)";
+                      return (
+                        <div
+                          key={i}
+                          style={{
+                            padding: "1.2rem 1.4rem",
+                            borderRadius: "10px",
+                            background: bg,
+                            border: isDark
+                              ? "1px solid rgba(255,255,255,.08)"
+                              : "1px solid rgba(0,0,0,.06)",
+                            borderLeft: `4px solid ${accent}`,
+                          }}
+                        >
+                          <div
+                            style={{
+                              fontSize: ".72rem",
+                              fontWeight: 700,
+                              letterSpacing: ".12em",
+                              textTransform: "uppercase",
+                              color: accent,
+                              marginBottom: ".35rem",
+                            }}
+                          >
+                            {label.replace(/:$/, "")}
+                          </div>
+                          <p
+                            style={{
+                              margin: 0,
+                              fontSize: ".94rem",
+                              lineHeight: 1.65,
+                              color: isDark ? "rgba(255,255,255,.9)" : "#2b362f",
+                            }}
+                          >
+                            {renderLinkedText(body, isTriyuginarayan)}
+                          </p>
+                        </div>
+                      );
+                    }
+                    return (
+                      <p key={i} className={`sp ${isDark ? "wh" : ""}`} style={{ maxWidth: "100%" }}>
+                        {renderLinkedText(p, isTriyuginarayan)}
+                      </p>
+                    );
+                  };
+
+                  const headingEl = (
+                    <>
                       {block.kicker && (
                         <div className="stag">
                           <span
@@ -189,94 +297,199 @@ export default function BlogPostClient({ post }: { post: BlogPost }) {
                           </span>
                         </div>
                       )}
-                      <h2 className={`sh ${isDark ? "wh" : ""}`}>{renderLinkedText(block.heading, isTriyuginarayan)}</h2>
-                      {block.paragraphs.length > 0 && (
-                        <div style={{ display: "grid", gap: "1rem", marginTop: "1rem" }}>
-                          {block.paragraphs.map((p, i) => (
-                            <p key={i} className={`sp ${isDark ? "wh" : ""}`} style={{ maxWidth: "100%" }}>
-                              {renderLinkedText(p, isTriyuginarayan)}
-                            </p>
-                          ))}
-                        </div>
-                      )}
-                      {block.bullets && block.bullets.length > 0 && (
-                        <ul
+                      <h2 className={`sh ${isDark ? "wh" : ""}`}>
+                        {renderLinkedText(block.heading, isTriyuginarayan)}
+                      </h2>
+                    </>
+                  );
+
+                  const figureEl = block.image ? (
+                    <figure
+                      style={{
+                        margin: 0,
+                        order: useWideLayout ? undefined : block.imageSide === "left" ? 1 : 2,
+                      }}
+                    >
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={block.image.src}
+                        alt={block.image.alt}
+                        style={{
+                          width: "100%",
+                          height: useWideLayout ? "360px" : "380px",
+                          objectFit: "cover",
+                          borderRadius: "12px",
+                          boxShadow: "0 18px 42px rgba(0,0,0,.16)",
+                          display: "block",
+                        }}
+                      />
+                      {block.image.caption && (
+                        <figcaption
                           style={{
-                            listStyle: "none",
-                            padding: 0,
-                            margin: "1.25rem 0",
-                            display: "grid",
-                            gap: ".55rem",
+                            marginTop: ".6rem",
+                            fontSize: ".82rem",
+                            color: isDark ? "rgba(255,255,255,.65)" : "#6b7280",
                           }}
                         >
-                          {block.bullets.map((b, i) => (
-                            <li
-                              key={i}
-                              style={{
-                                display: "flex",
-                                gap: ".6rem",
-                                alignItems: "flex-start",
-                                fontSize: ".95rem",
-                                lineHeight: 1.6,
-                                color: isDark ? "rgba(255,255,255,.9)" : "#2b362f",
-                              }}
-                            >
-                              <span style={{ color: isDark ? "var(--gold)" : "var(--gold-d)", fontWeight: 700 }}>
-                                ✦
-                              </span>
-                              <span>{renderLinkedText(b, isTriyuginarayan)}</span>
-                            </li>
-                          ))}
-                        </ul>
+                          {block.image.caption}
+                        </figcaption>
                       )}
-                      {block.closingParagraphs && block.closingParagraphs.length > 0 && (
-                        <div style={{ display: "grid", gap: "1rem", marginTop: "1rem" }}>
-                          {block.closingParagraphs.map((p, i) => (
-                            <p key={i} className={`sp ${isDark ? "wh" : ""}`} style={{ maxWidth: "100%" }}>
-                              {renderLinkedText(p, isTriyuginarayan)}
-                            </p>
-                          ))}
+                    </figure>
+                  ) : null;
+
+                  if (useWideLayout) {
+                    return (
+                      <div style={{ display: "grid", gap: "1.8rem" }}>
+                        <div>
+                          {headingEl}
+                          {block.paragraphs.length > 0 && (
+                            <div style={{ display: "grid", gap: ".75rem", marginTop: "1rem" }}>
+                              {block.paragraphs.map((p, i) => (
+                                <p key={i} className={`sp ${isDark ? "wh" : ""}`} style={{ maxWidth: "100%" }}>
+                                  {renderLinkedText(p, isTriyuginarayan)}
+                                </p>
+                              ))}
+                            </div>
+                          )}
                         </div>
-                      )}
-                      {block.cta && (
-                        <div style={{ marginTop: "1.6rem" }}>
-                          <Link href={block.cta.href} className="btn-g" style={{ width: "fit-content" }}>
-                            <span>{block.cta.label}</span>
-                            <span>→</span>
-                          </Link>
-                        </div>
-                      )}
-                    </div>
-                    {block.image && (
-                      <figure style={{ margin: 0, order: block.imageSide === "left" ? 1 : 2 }}>
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                          src={block.image.src}
-                          alt={block.image.alt}
-                          style={{
-                            width: "100%",
-                            height: "360px",
-                            objectFit: "cover",
-                            borderRadius: "12px",
-                            boxShadow: "0 18px 42px rgba(0,0,0,.14)",
-                            display: "block",
-                          }}
-                        />
-                        {block.image.caption && (
-                          <figcaption
+
+                        {figureEl}
+
+                        {block.bullets && block.bullets.length > 0 && (
+                          <div
                             style={{
-                              marginTop: ".6rem",
-                              fontSize: ".82rem",
-                              color: isDark ? "rgba(255,255,255,.65)" : "#6b7280",
+                              display: "grid",
+                              gridTemplateColumns: "repeat(auto-fit, minmax(380px, 1fr))",
+                              gap: "1rem",
                             }}
                           >
-                            {block.image.caption}
-                          </figcaption>
+                            {block.bullets.map((b, i) => (
+                              <div
+                                key={i}
+                                style={{
+                                  display: "flex",
+                                  gap: ".75rem",
+                                  alignItems: "flex-start",
+                                  padding: "1.1rem 1.25rem",
+                                  borderRadius: "10px",
+                                  border: isDark
+                                    ? "1px solid rgba(255,255,255,.1)"
+                                    : "1px solid rgba(0,0,0,.08)",
+                                  background: isDark
+                                    ? "rgba(255,255,255,.04)"
+                                    : "rgba(255,255,255,.88)",
+                                  fontSize: ".93rem",
+                                  lineHeight: 1.6,
+                                  color: isDark ? "rgba(255,255,255,.9)" : "#2b362f",
+                                }}
+                              >
+                                <span
+                                  style={{
+                                    color: isDark ? "var(--gold)" : "var(--gold-d)",
+                                    fontWeight: 700,
+                                    fontSize: ".85rem",
+                                    lineHeight: 1.5,
+                                    flexShrink: 0,
+                                  }}
+                                >
+                                  ✦
+                                </span>
+                                <span>{renderFormattedBullet(b)}</span>
+                              </div>
+                            ))}
+                          </div>
                         )}
-                      </figure>
-                    )}
-                  </div>
-                )}
+
+                        {block.closingParagraphs && block.closingParagraphs.length > 0 && (
+                          <div style={{ display: "grid", gap: "1rem" }}>
+                            {block.closingParagraphs.map(renderClosingItem)}
+                          </div>
+                        )}
+
+                        {block.cta && (
+                          <div>
+                            <Link href={block.cta.href} className="btn-g" style={{ width: "fit-content" }}>
+                              <span>{block.cta.label}</span>
+                              <span>→</span>
+                            </Link>
+                          </div>
+                        )}
+                      </div>
+                    );
+                  }
+
+                  return (
+                    <div
+                      style={
+                        block.image
+                          ? {
+                              display: "grid",
+                              gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
+                              gap: "2.6rem",
+                              alignItems: "center",
+                            }
+                          : undefined
+                      }
+                    >
+                      <div style={{ order: block.imageSide === "left" ? 2 : 1 }}>
+                        {headingEl}
+                        {block.paragraphs.length > 0 && (
+                          <div style={{ display: "grid", gap: "1rem", marginTop: "1rem" }}>
+                            {block.paragraphs.map((p, i) => (
+                              <p key={i} className={`sp ${isDark ? "wh" : ""}`} style={{ maxWidth: "100%" }}>
+                                {renderLinkedText(p, isTriyuginarayan)}
+                              </p>
+                            ))}
+                          </div>
+                        )}
+                        {block.bullets && block.bullets.length > 0 && (
+                          <ul
+                            style={{
+                              listStyle: "none",
+                              padding: 0,
+                              margin: "1.25rem 0",
+                              display: "grid",
+                              gap: ".65rem",
+                            }}
+                          >
+                            {block.bullets.map((b, i) => (
+                              <li
+                                key={i}
+                                style={{
+                                  display: "flex",
+                                  gap: ".6rem",
+                                  alignItems: "flex-start",
+                                  fontSize: ".95rem",
+                                  lineHeight: 1.6,
+                                  color: isDark ? "rgba(255,255,255,.9)" : "#2b362f",
+                                }}
+                              >
+                                <span style={{ color: isDark ? "var(--gold)" : "var(--gold-d)", fontWeight: 700 }}>
+                                  ✦
+                                </span>
+                                <span>{renderFormattedBullet(b)}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+                        {block.closingParagraphs && block.closingParagraphs.length > 0 && (
+                          <div style={{ display: "grid", gap: "1rem", marginTop: "1rem" }}>
+                            {block.closingParagraphs.map(renderClosingItem)}
+                          </div>
+                        )}
+                        {block.cta && (
+                          <div style={{ marginTop: "1.6rem" }}>
+                            <Link href={block.cta.href} className="btn-g" style={{ width: "fit-content" }}>
+                              <span>{block.cta.label}</span>
+                              <span>→</span>
+                            </Link>
+                          </div>
+                        )}
+                      </div>
+                      {figureEl}
+                    </div>
+                  );
+                })()}
 
                 {block.type === "timeline" && (
                   <>
