@@ -882,6 +882,42 @@ export default function TriyuginarayanClient() {
               <span>Discuss Your Wedding Arrangements</span>
               <span>→</span>
             </Link>
+            <div
+              style={{
+                display: "flex",
+                flexWrap: "wrap",
+                justifyContent: "center",
+                gap: "1rem",
+                marginTop: "2.4rem",
+                paddingTop: "1.8rem",
+                borderTop: "1px solid rgba(255,255,255,.1)",
+                fontSize: ".88rem",
+                color: "rgba(255,255,255,.78)",
+              }}
+            >
+              <span>Planning guides:</span>
+              <Link
+                href="/blog/triyuginarayan-temple-wedding-cost-booking-guide"
+                style={{
+                  color: "var(--gold)",
+                  textDecoration: "underline",
+                  textUnderlineOffset: "3px",
+                }}
+              >
+                Triyuginarayan wedding cost
+              </Link>
+              <span style={{ opacity: 0.4 }}>·</span>
+              <Link
+                href="/blog/best-time-triyuginarayan-temple-wedding-2027"
+                style={{
+                  color: "var(--gold)",
+                  textDecoration: "underline",
+                  textUnderlineOffset: "3px",
+                }}
+              >
+                best time for a temple wedding
+              </Link>
+            </div>
           </div>
         </ScrollReveal>
       </section>

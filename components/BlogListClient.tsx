@@ -24,9 +24,12 @@ export default function BlogListClient() {
               <span className="stagline"></span>
               <span className="stagtxt">Latest Articles</span>
             </div>
-            <h2 className="sh" style={{ marginBottom: "2.5rem" }}>
+            <h2 className="sh" style={{ marginBottom: "1rem" }}>
               Stories &amp; <em>Travel Guides</em>
             </h2>
+            <p className="sp" style={{ maxWidth: 720, marginBottom: "2.5rem" }}>
+              Explore practical Uttarakhand travel guides written by our Dehradun-based team — covering Char Dham Yatra 2027 opening dates and registration, Kedarnath Yatra rules, Triyuginarayan temple wedding planning, and Dehradun, Haridwar &amp; Rishikesh taxi routes and rates.
+            </p>
 
             <div
               style={{

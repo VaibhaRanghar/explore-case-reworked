@@ -169,6 +169,69 @@ export default function TaxiPage() {
             <span>→</span>
           </Link>
         </div>
+
+        {/* ═══ FARE GUIDE, FAQS & BLOG LINK ═══ */}
+        <ScrollReveal>
+          <div
+            style={{
+              maxWidth: "880px",
+              margin: "4.5rem auto 0",
+              paddingTop: "3.5rem",
+              borderTop: "1px solid rgba(15,28,20,.1)",
+            }}
+          >
+            <h3
+              style={{
+                fontFamily: "var(--font-playfair), 'Playfair Display', serif",
+                fontSize: "1.6rem",
+                color: "var(--forest)",
+                marginBottom: "1rem",
+              }}
+            >
+              Fare Basis &amp; Route Guide
+            </h3>
+            <p
+              style={{
+                fontSize: ".95rem",
+                lineHeight: "1.7",
+                color: "var(--muted)",
+                marginBottom: "1.2rem",
+              }}
+            >
+              Outstation fares depend on vehicle type, total kilometres, travel season, and whether you book a one-way drop, round trip, or multi-day hill journey such as Char Dham Yatra or Kedarnath. Toll charges, parking, state taxes, night charges, and driver allowance are confirmed clearly in writing on WhatsApp before your trip begins. For a full route table, vehicle comparison, and booking checklist, read our{" "}
+              <Link
+                href="/blog/taxi-service-dehradun-haridwar-rishikesh"
+                style={{
+                  color: "var(--gold-d)",
+                  fontWeight: 600,
+                  textDecoration: "underline",
+                  textUnderlineOffset: "3px",
+                }}
+              >
+                Dehradun–Haridwar–Rishikesh taxi
+              </Link>{" "}
+              guide.
+            </p>
+            <div style={{ display: "grid", gap: "1rem", marginTop: "1.5rem" }}>
+              <div>
+                <h4 style={{ fontSize: "1rem", color: "var(--forest)", marginBottom: ".25rem" }}>
+                  Do you offer Jolly Grant Airport and railway station pickups?
+                </h4>
+                <p style={{ fontSize: ".92rem", color: "var(--muted)", lineHeight: "1.6" }}>
+                  Yes. We provide pre-booked pickups and drops at Jolly Grant Airport, Dehradun Railway Station, Haridwar, and Rishikesh for local and outstation routes including Mussoorie, Delhi, and the Garhwal Himalayas.
+                </p>
+              </div>
+              <div>
+                <h4 style={{ fontSize: "1rem", color: "var(--forest)", marginBottom: ".25rem" }}>
+                  Which vehicle is best for hill trips with family?
+                </h4>
+                <p style={{ fontSize: ".92rem", color: "var(--muted)", lineHeight: "1.6" }}>
+                  Sedans like Swift Dzire suit couples and light airport transfers. For families with luggage on mountain roads, an SUV such as Innova Crysta or Ertiga offers extra comfort, while 12-to-17 seater Tempo Travellers suit larger groups.
+                </p>
+              </div>
+            </div>
+          </div>
+        </ScrollReveal>
       </section>
     </main>
   );

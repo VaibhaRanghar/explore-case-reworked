@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import TriyuginarayanClient from "@/components/TriyuginarayanClient";
 
 export const metadata: Metadata = {
-  title: "Triyuginarayan Destination Wedding – Celebrate Your Love in the Land of Lord Shiva",
+  title: "Triyuginarayan Destination Wedding",
   description:
     "Plan your Triyuginarayan destination wedding in Uttarakhand with Musafir Trails. Traditional Hindu wedding ceremonies, mandap & floral setup, guest accommodation, and private taxi services.",
   keywords: [

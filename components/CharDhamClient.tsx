@@ -698,6 +698,42 @@ export default function CharDhamClient() {
               <span>Get a Personalised Quotation</span>
               <span>→</span>
             </Link>
+            <div
+              style={{
+                display: "flex",
+                flexWrap: "wrap",
+                justifyContent: "center",
+                gap: "1rem",
+                marginTop: "2.4rem",
+                paddingTop: "1.8rem",
+                borderTop: "1px solid rgba(255,255,255,.1)",
+                fontSize: ".88rem",
+                color: "rgba(255,255,255,.78)",
+              }}
+            >
+              <span>Helpful guides:</span>
+              <Link
+                href="/blog/kedarnath-yatra-rules-2027"
+                style={{
+                  color: "var(--gold)",
+                  textDecoration: "underline",
+                  textUnderlineOffset: "3px",
+                }}
+              >
+                Kedarnath Yatra rules 2027
+              </Link>
+              <span style={{ opacity: 0.4 }}>·</span>
+              <Link
+                href="/blog/char-dham-yatra-2027-opening-dates-registration-guide"
+                style={{
+                  color: "var(--gold)",
+                  textDecoration: "underline",
+                  textUnderlineOffset: "3px",
+                }}
+              >
+                Char Dham Yatra 2027 opening dates &amp; registration
+              </Link>
+            </div>
           </div>
         </ScrollReveal>
       </section>

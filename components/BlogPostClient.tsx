@@ -596,7 +596,7 @@ export default function BlogPostClient({ post }: { post: BlogPost }) {
                     </div>
                     {block.note && (
                       <p className={`sp ${isDark ? "wh" : ""}`} style={{ maxWidth: "100%", marginTop: "1.4rem", opacity: 0.85 }}>
-                        {block.note}
+                        {renderLinkedText(block.note, isTriyuginarayan)}
                       </p>
                     )}
                     {block.subSection && (

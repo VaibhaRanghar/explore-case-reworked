@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import CharDhamClient from "@/components/CharDhamClient";
 
 export const metadata: Metadata = {
-  title: "Char Dham Yatra 2027 – A Sacred Journey Through the Himalayas",
+  title: "Char Dham Yatra 2027 Guide",
   description:
     "Plan your Char Dham Yatra 2027 with Musafir Trails. Explore Yamunotri, Gangotri, Kedarnath & Badrinath, 10-day itinerary, route map, and private taxi services from Dehradun, Haridwar & Rishikesh.",
   keywords: [
