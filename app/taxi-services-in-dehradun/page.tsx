@@ -5,31 +5,24 @@ import ScrollReveal from "@/components/ScrollReveal";
 import taxiData from "@/data/taxiData.json";
 
 export const metadata: Metadata = {
-  title: "Taxi Service in Dehradun | Cab Booking & Rental Deals",
+  title: "Taxi Service in Dehradun",
   description:
-    "Best taxi service in Dehradun for local & outstation trips, airport pickup & Char Dham Yatra. Affordable Sedan, Innova Crysta & Tempo rentals. Book now!",
-  keywords: [
-    "Taxi service in Dehradun",
-    "Dehradun cab booking",
-    "Dehradun to Mussoorie taxi fare",
-    "Dehradun to Rishikesh cab service",
-    "Dehradun to Haridwar taxi rental",
-    "Dehradun Jolly Grant Airport taxi",
-    "Char Dham Yatra cab service Dehradun",
-    "Innova Crysta booking Dehradun",
-    "Tempo Traveller rental Dehradun",
-    "Best cab service in Dehradun",
-    "Outstation taxi Dehradun",
-  ],
+    "Taxi service in Dehradun for local, airport and outstation trips. Swift Dzire, Ertiga, Innova Crysta and Tempo Traveller. Get a quote today.",
   alternates: {
     canonical: "/taxi-services-in-dehradun",
   },
   openGraph: {
-    title: "Taxi Service in Dehradun | Best Cab Rental Deals - Musafir Trails",
+    title: "Taxi Service in Dehradun | The Musafir Trails",
     description:
-      "Book reliable sedan, Innova Crysta, and Tempo Traveller taxis in Dehradun for Char Dham Yatra, airport transfer, Mussoorie, and Rishikesh.",
+      "Taxi service in Dehradun for local, airport and outstation trips. Swift Dzire, Ertiga, Innova Crysta and Tempo Traveller. Get a quote today.",
     url: "https://www.themusafirtrails.com/taxi-services-in-dehradun",
     siteName: "The Musafir Trails",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Taxi Service in Dehradun | The Musafir Trails",
+    description:
+      "Taxi service in Dehradun for local, airport and outstation trips. Swift Dzire, Ertiga, Innova Crysta and Tempo Traveller. Get a quote today.",
   },
 };
 

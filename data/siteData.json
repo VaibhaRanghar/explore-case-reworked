@@ -2,8 +2,8 @@
   "companyName": "The Musafir Trails",
   "tagline": "Uttarakhand's Trusted Travel Specialists",
   "phone": [
-    "+91 8006461516",
-    "+91 7536061516"
+    "+91 7536061516",
+    "+91 8006461516"
   ],
   "whatsappNumber": "7536061516",
   "email": "info@themusafirtrails.com",
@@ -20,7 +20,7 @@
     },
     {
       "label": "Char Dham",
-      "href": "/chardham-yatra"
+      "href": "/chardham-yatra-service-in-uttarakhand"
     },
     {
       "label": "Tours",
@@ -32,7 +32,7 @@
     },
     {
       "label": "Destination Wedding",
-      "href": "/triyuginarayan-destination-wedding"
+      "href": "/triyuginarayan-destination-wedding-planner-uttarakhand"
     },
     {
       "label": "Blog",
@@ -74,7 +74,7 @@
       },
       {
         "label": "Char Dham Yatra",
-        "href": "/chardham-yatra"
+        "href": "/chardham-yatra-service-in-uttarakhand"
       },
       {
         "label": "Taxi Service",
@@ -100,11 +100,11 @@
       },
       {
         "label": "Privacy Policy",
-        "href": "#"
+        "href": "/privacy-policy"
       },
       {
         "label": "Terms & Conditions",
-        "href": "#"
+        "href": "/terms"
       }
     ],
     "copyright": "© 2026 The Musafir Trails. All rights reserved.",

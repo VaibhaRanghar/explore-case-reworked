@@ -2,28 +2,24 @@ import type { Metadata } from "next";
 import ToursClient from "@/components/ToursClient";
 
 export const metadata: Metadata = {
-  title: "Uttarakhand Tour Packages & Adventure Treks",
+  title: { absolute: "Tour Packages Company in Uttarakhand | The Musafir Trails" },
   description:
-    "Explore top Uttarakhand tour packages including Valley of Flowers, Chopta trek, Rishikesh rafting, Jim Corbett safari & Auli skiing. Plan your trip now!",
-  keywords: [
-    "Uttarakhand tour packages",
-    "Valley of Flowers trek package",
-    "Chopta Tungnath trek package",
-    "Rishikesh rafting package",
-    "Jim Corbett safari booking",
-    "Auli skiing tour package",
-    "Mussoorie Nainital hill station tour",
-    "Treks in Uttarakhand",
-  ],
+    "Musafir Trails is a tour packages company in Uttarakhand for family, trek, wildlife and pilgrimage trips. Ask for a custom quote.",
   alternates: {
     canonical: "/tours-in-uttarakhand",
   },
   openGraph: {
-    title: "Uttarakhand Tour Packages & Treks | Musafir Trails",
+    title: "Tour Packages Company in Uttarakhand | The Musafir Trails",
     description:
-      "Explore top Uttarakhand adventure tour packages — Valley of Flowers, Rishikesh, Chopta, Corbett Safari, & Auli.",
+      "Musafir Trails is a tour packages company in Uttarakhand for family, trek, wildlife and pilgrimage trips. Ask for a custom quote.",
     url: "https://www.themusafirtrails.com/tours-in-uttarakhand",
     siteName: "The Musafir Trails",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Tour Packages Company in Uttarakhand | The Musafir Trails",
+    description:
+      "Musafir Trails is a tour packages company in Uttarakhand for family, trek, wildlife and pilgrimage trips. Ask for a custom quote.",
   },
 };
 

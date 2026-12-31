@@ -62,7 +62,7 @@ function renderLinkedText(text: string, linkToWedding: boolean) {
   const parts = text.split(regex);
   return parts.map((part, idx) =>
     idx % 2 === 1 ? (
-      <Link key={idx} href="/triyuginarayan-destination-wedding" style={linkStyle}>
+      <Link key={idx} href="/triyuginarayan-destination-wedding-planner-uttarakhand" style={linkStyle}>
         {part}
       </Link>
     ) : (
@@ -1025,7 +1025,7 @@ export default function BlogPostClient({ post }: { post: BlogPost }) {
             }}
           >
             <Link
-              href={isTriyuginarayan ? "/triyuginarayan-destination-wedding" : "/contact"}
+              href={isTriyuginarayan ? "/triyuginarayan-destination-wedding-planner-uttarakhand" : "/contact"}
               className="btn-g"
             >
               <span>Book Now</span>

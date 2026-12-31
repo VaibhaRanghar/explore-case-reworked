@@ -26,11 +26,11 @@ const playfair = Playfair_Display({
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.themusafirtrails.com"),
   title: {
-    default: "The Musafir Trails | Uttarakhand Travel & Char Dham Yatra",
+    default: "Taxi Service in Uttarakhand | Musafir Trails Dehradun",
     template: "%s | The Musafir Trails",
   },
   description:
-    "Book Char Dham Yatra packages, adventure tours & taxi rentals in Uttarakhand with Musafir Trails. Dehradun's trusted travel specialists. Call today!",
+    "Book a taxi service in Uttarakhand for Char Dham, airport transfers and outstation trips. Tour packages from Dehradun. Call Musafir Trails.",
   keywords: [
     "Char Dham Yatra package 2026",
     "Uttarakhand tour packages",
@@ -46,10 +46,10 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   openGraph: {
-    title: "The Musafir Trails | Uttarakhand Travel & Char Dham Yatra",
+    title: "Taxi Service in Uttarakhand | Musafir Trails Dehradun",
     description:
-      "Expertly crafted Char Dham Yatra packages, adventure tours, and spiritual journeys across Uttarakhand.",
-    url: "https://www.themusafirtrails.com",
+      "Book a taxi service in Uttarakhand for Char Dham, airport transfers and outstation trips. Tour packages from Dehradun. Call Musafir Trails.",
+    url: "https://www.themusafirtrails.com/",
     siteName: "The Musafir Trails",
     images: [
       {
@@ -64,9 +64,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "The Musafir Trails | Uttarakhand Travel & Char Dham Yatra",
+    title: "Taxi Service in Uttarakhand | Musafir Trails Dehradun",
     description:
-      "Expertly crafted Char Dham Yatra packages, adventure tours, and spiritual journeys across Uttarakhand.",
+      "Book a taxi service in Uttarakhand for Char Dham, airport transfers and outstation trips. Tour packages from Dehradun. Call Musafir Trails.",
     images: ["/musafir_logo-02.png"],
   },
   icons: {

@@ -25,7 +25,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
-      url: `${baseUrl}/chardham-yatra`,
+      url: `${baseUrl}/chardham-yatra-service-in-uttarakhand`,
       lastModified: new Date(),
       changeFrequency: "weekly",
       priority: 0.95,
@@ -43,10 +43,22 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.85,
     },
     {
-      url: `${baseUrl}/triyuginarayan-destination-wedding`,
+      url: `${baseUrl}/triyuginarayan-destination-wedding-planner-uttarakhand`,
       lastModified: new Date(),
       changeFrequency: "weekly",
       priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/privacy-policy`,
+      lastModified: new Date(),
+      changeFrequency: "yearly",
+      priority: 0.3,
+    },
+    {
+      url: `${baseUrl}/terms`,
+      lastModified: new Date(),
+      changeFrequency: "yearly",
+      priority: 0.3,
     },
     {
       url: `${baseUrl}/blog`,

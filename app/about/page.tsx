@@ -2,25 +2,24 @@ import type { Metadata } from "next";
 import AboutClient from "@/components/AboutClient";
 
 export const metadata: Metadata = {
-  title: "About Us | Uttarakhand Travel Specialists",
+  title: { absolute: "About Musafir Trails | Travel Agency in Dehradun" },
   description:
-    "Discover The Musafir Trails — Dehradun's premier travel agency specializing in authentic Char Dham Yatras, Himalayan treks & local taxi services.",
-  keywords: [
-    "About Musafir Trails",
-    "Best travel agency Dehradun",
-    "Uttarakhand tour operators",
-    "Char Dham travel experts",
-    "Dehradun travel specialists",
-  ],
+    "Meet The Musafir Trails, a Dehradun travel agency for Char Dham Yatra, Uttarakhand tours and taxi booking. Know our team and services.",
   alternates: {
     canonical: "/about",
   },
   openGraph: {
-    title: "About Us | The Musafir Trails - Uttarakhand Travel Specialists",
+    title: "About Musafir Trails | Travel Agency in Dehradun",
     description:
-      "Learn about The Musafir Trails — Dehradun's premier travel agency dedicated to seamless Himalayan journeys.",
+      "Meet The Musafir Trails, a Dehradun travel agency for Char Dham Yatra, Uttarakhand tours and taxi booking. Know our team and services.",
     url: "https://www.themusafirtrails.com/about",
     siteName: "The Musafir Trails",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "About Musafir Trails | Travel Agency in Dehradun",
+    description:
+      "Meet The Musafir Trails, a Dehradun travel agency for Char Dham Yatra, Uttarakhand tours and taxi booking. Know our team and services.",
   },
 };
 
